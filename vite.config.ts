@@ -22,7 +22,7 @@ export default defineConfig({
 		},
 	},
 	// hisui の写しは整形しない。元のファイルと差分が取れなくなるため。
-	fmt: { useTabs: true, ignorePatterns: ["src/styles/hisui/**"] },
+	fmt: { useTabs: true, ignorePatterns: ["src/styles/hisui/**", "src/components/ui/**/*.css"] },
 	lint: {
 		options: { typeAware: true, typeCheck: true },
 	},

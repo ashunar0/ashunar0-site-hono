@@ -2,12 +2,13 @@
 @import "@fontsource-variable/wix-madefor-text";
 
 /*
- * hisui/ は hisui リポジトリの src/styles/ の写し。ここでは直さず、hisui を直して写し直す。
+ * hisui リポジトリの src/styles/ の写し。ここでは直さず、hisui を直して写し直す。
+ * 部品の CSS は components/ui/<部品>/ に tsx と並べて置く。部品を足したら、ここにも 1 行足す。
  * components 層に入れて、部品に付けた Tailwind のクラスが勝つようにする。
  */
 @import "./hisui/index.css" layer(components);
-@import "./hisui/components/badge.css" layer(components);
-@import "./hisui/components/card.css" layer(components);
+@import "../components/ui/badge/badge.css" layer(components);
+@import "../components/ui/card/card.css" layer(components);
 @import "./hisui/tailwind.css";
 
 @import "./post-body.css";

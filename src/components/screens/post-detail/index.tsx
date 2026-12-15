@@ -1,6 +1,6 @@
 import { raw } from "hono/html";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge/badge";
+import { Card } from "@/components/ui/card/card";
 import type { Post } from "@/features/posts/type";
 
 type Props = {
