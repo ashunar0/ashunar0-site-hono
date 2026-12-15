@@ -2,6 +2,7 @@ import type { Child } from "hono/jsx";
 import { SITE_URL } from "@/config";
 import { Footer } from "./footer";
 import { Header } from "./header";
+import { SearchDialog } from "./search/search-dialog";
 import { ThemeInitScript } from "./theme-toggle";
 
 // dev では Vite が変換したものを、本番では書き出したものを読む。
@@ -63,6 +64,7 @@ export function Layout({ title, description, image, path, children }: Props) {
 				<Header path={path} />
 				<main class="mx-auto w-full max-w-5xl flex-1 px-6 py-14">{children}</main>
 				<Footer />
+				<SearchDialog />
 			</body>
 		</html>
 	);

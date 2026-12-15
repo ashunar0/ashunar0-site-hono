@@ -6,6 +6,7 @@ import { ogRoute } from "@/routes/og";
 import { postImagesRoute } from "@/routes/post-images";
 import { postsRoute } from "@/routes/posts";
 import { renderer } from "@/routes/renderer";
+import { searchRoute } from "@/routes/search";
 import { talksRoute } from "@/routes/talks";
 
 const app = new Hono()
@@ -18,6 +19,7 @@ const app = new Hono()
 	.route("/images", postImagesRoute)
 	.route("/talks/", talksRoute)
 	.route("/og", ogRoute)
+	.route("/", searchRoute)
 	// 404.html に書き出すためのページ。dev で見つからなかったときは notFound が同じものを返す
 	.get("/404", renderNotFound)
 	.notFound((c) => {

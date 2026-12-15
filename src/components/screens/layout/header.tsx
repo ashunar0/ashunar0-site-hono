@@ -2,6 +2,7 @@ import logo from "@/assets/logo.svg?raw";
 import { Icon } from "@/components/shared/icon";
 import { InlineSvg } from "@/components/shared/inline-svg";
 import { PROFILE } from "@/config";
+import { SearchButton } from "./search/search-button";
 import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
@@ -31,6 +32,7 @@ export function Header({ path }: { path: string }) {
 							</a>
 						))}
 					</nav>
+					<SearchButton />
 					<ThemeToggle />
 					{/* 狭い画面ではナビが入りきらないので GitHub を譲る。フッターにもある */}
 					<a
