@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/config";
 import { findPost } from "@/features/posts/queries";
 import { findTalk } from "@/features/talks/queries";
-import { faviconOf, type LinkPreview } from "@/infrastructure/link-preview";
+import { faviconOf, fetchLinkPreview, type LinkPreview } from "@/infrastructure/link-preview";
 
 const { host } = new URL(SITE_URL);
 
@@ -11,7 +11,7 @@ const { host } = new URL(SITE_URL);
  *
  * 記事と登壇の両方を見るので、どちらのドメインにも置かず、URL を知っているルート側で組み合わせる。
  */
-export async function previewInternalLink(url: string): Promise<LinkPreview | undefined> {
+async function previewInternalLink(url: string): Promise<LinkPreview | undefined> {
 	const target = new URL(url);
 	if (target.host !== host) return;
 
@@ -42,4 +42,9 @@ export async function previewInternalLink(url: string): Promise<LinkPreview | un
 			favicon: faviconOf(host),
 		}
 	);
+}
+
+/** 本文のリンクカードの中身。自サイトなら手元のファイルから、ほかは相手のサイトの OGP から作る。 */
+export async function previewLink(url: string): Promise<LinkPreview | undefined> {
+	return (await previewInternalLink(url)) ?? fetchLinkPreview(url);
 }

@@ -5,7 +5,7 @@ import { PostList } from "@/components/screens/post-list";
 import { renderPostBody } from "@/features/posts/body";
 import { toStandaloneMarkdown } from "@/features/posts/lib/standalone-markdown";
 import { findPublishedPost, getPublishedPosts, getRelatedPosts } from "@/features/posts/queries";
-import { previewInternalLink } from "./internal-link";
+import { previewLink } from "./link-preview";
 
 const postPages = ssgParams(async () => {
 	const posts = await getPublishedPosts();
@@ -44,7 +44,7 @@ export const postsRoute = new Hono()
 
 		const post = await findPublishedPost(slug);
 		if (!post) return c.notFound();
-		const body = await renderPostBody(post, previewInternalLink);
+		const body = await renderPostBody(post, previewLink);
 		const relatedPosts = await getRelatedPosts(post);
 
 		return c.render(<PostDetail post={post} body={body} relatedPosts={relatedPosts} />, {

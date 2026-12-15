@@ -1,19 +1,18 @@
 /*
- * 記事・登壇の本文（Markdown 由来の HTML）の見た目。
- * post-detail と talk-detail の両方から読む。post-detail の中に置いていたものを、
- * 登壇本文でも同じ見た目にするために切り出した。
+ * Markdown から作った HTML の見た目。記事と登壇の本文で使う。
  *
- * ここを変えたら docs/markdown-preview.css も手で合わせること（理由は CLAUDE.md）。
+ * 記事リポジトリ（ashunar0-site）の docs/markdown-preview.css は、VSCode のプレビュー用の写し。
+ * ここを変えたら、そちらも手で合わせる。
  */
 
-.post-body {
+.markdown-body {
 	font-size: 0.9375rem;
 	line-height: 2.1333; /* 15px * 2.1333 ≈ 32px */
 	letter-spacing: 1.6px;
 }
 
 /* 段落やリストなど、ブロック同士の既定の間隔 */
-.post-body > * + * {
+.markdown-body > * + * {
 	margin-top: 1.5em;
 }
 
@@ -21,12 +20,12 @@
  * 見出しの margin-top は「前の本文から離す」ためのもの。先頭要素には前がないので、
  * カードの padding にそのまま上乗せされて上だけ間延びする。先頭だけ打ち消す。
  */
-.post-body > :first-child {
+.markdown-body > :first-child {
 	margin-top: 0;
 }
 
 /* 見出しは上を大きく空け、直後の本文とは近づける（近いものは仲間に見える） */
-.post-body > h2 {
+.markdown-body > h2 {
 	position: relative;
 	margin-top: 3rem;
 	padding-bottom: 0.4em;
@@ -43,8 +42,8 @@
  * 下線に border-bottom を使うと h2 の枠に沿って left: 0 から始まり、
  * 縦棒と左端が揃わないため、こちらも擬似要素で引く。
  */
-.post-body > h2::before,
-.post-body > h2::after {
+.markdown-body > h2::before,
+.markdown-body > h2::after {
 	content: "";
 	position: absolute;
 	left: -0.75rem;
@@ -56,43 +55,43 @@
  * line-height: 1.5 の余白が上下に 0.25em ずつ乗るのでその分を詰め、
  * 下は padding-bottom (0.4em) も足して文字の下端で止める。
  */
-.post-body > h2::before {
+.markdown-body > h2::before {
 	top: 0.25em;
 	bottom: 0.65em;
 	width: 5px;
 }
 
 /* 半端な px は h2 の位置によって 1px / 2px に丸めが割れるので、整数で指定する */
-.post-body > h2::after {
+.markdown-body > h2::after {
 	right: 0;
 	bottom: 0;
 	height: 2px;
 }
 
 /* 線が入ったぶん、h2 の直後だけ少し余白を足す */
-.post-body > h2 + * {
+.markdown-body > h2 + * {
 	margin-top: 1.25em;
 }
 
-.post-body > h3 {
+.markdown-body > h3 {
 	margin-top: 2.25rem;
 	font-size: 1.25rem;
 	font-weight: 600;
 	line-height: 1.6;
 }
 
-.post-body > h4 {
+.markdown-body > h4 {
 	margin-top: 1.75rem;
 	font-size: 1rem;
 	font-weight: 600;
 	line-height: 1.6;
 }
 
-.post-body > :is(h2, h3, h4) + * {
+.markdown-body > :is(h2, h3, h4) + * {
 	margin-top: 0.75em;
 }
 
-.post-body a {
+.markdown-body a {
 	color: var(--color-link);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
@@ -101,28 +100,28 @@
 	text-decoration-thickness: 0.08em;
 }
 
-.post-body :is(ul, ol) {
+.markdown-body :is(ul, ol) {
 	padding-left: 1.5em;
 }
 
-.post-body ul {
+.markdown-body ul {
 	list-style: disc;
 }
 
-.post-body ol {
+.markdown-body ol {
 	list-style: decimal;
 }
 
-.post-body li + li {
+.markdown-body li + li {
 	margin-top: 0.5em;
 }
 
-.post-body strong {
+.markdown-body strong {
 	font-weight: 700;
 }
 
 /* インラインコード */
-.post-body :not(pre) > code {
+.markdown-body :not(pre) > code {
 	background: var(--color-surface-sunken);
 	border-radius: 0.25rem;
 	padding: 0.15em 0.4em;
@@ -134,7 +133,7 @@
  * 背景と文字色は Shiki がインライン style で書くので、ここでは指定しない
  * （指定しても負ける）。配色を変えたいときは astro.config.mjs の shikiConfig。
  */
-.post-body pre {
+.markdown-body pre {
 	border-radius: 0.5rem;
 	padding: 1rem;
 	overflow-x: auto;
@@ -150,30 +149,30 @@
  * scrollbar-color を指定すると Chromium / Firefox はそちらを使い、
  * ::-webkit-scrollbar は無視する。後者は Safari 向け。
  */
-.post-body :is(pre, table) {
+.markdown-body :is(pre, table) {
 	scrollbar-width: thin;
 	scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
-.post-body table {
+.markdown-body table {
 	--scrollbar-thumb: color-mix(in oklab, var(--color-fg-muted) 30%, transparent);
 	--scrollbar-thumb-hover: color-mix(in oklab, var(--color-fg-muted) 50%, transparent);
 }
 
-.post-body :is(pre, table)::-webkit-scrollbar {
+.markdown-body :is(pre, table)::-webkit-scrollbar {
 	height: 6px;
 }
 
-.post-body :is(pre, table)::-webkit-scrollbar-track {
+.markdown-body :is(pre, table)::-webkit-scrollbar-track {
 	background: transparent;
 }
 
-.post-body :is(pre, table)::-webkit-scrollbar-thumb {
+.markdown-body :is(pre, table)::-webkit-scrollbar-thumb {
 	background-color: var(--scrollbar-thumb);
 	border-radius: 9999px;
 }
 
-.post-body :is(pre, table)::-webkit-scrollbar-thumb:hover {
+.markdown-body :is(pre, table)::-webkit-scrollbar-thumb:hover {
 	background-color: var(--scrollbar-thumb-hover);
 }
 
@@ -186,7 +185,7 @@
  * 成り行きに任せると並べたときに高さが揃わない（正方形の OG 画像を持つサイトが特に伸びる）。
  * 入りきらない分は行数で切る。
  */
-.post-body .link-card {
+.markdown-body .link-card {
 	display: flex;
 	align-items: stretch;
 	justify-content: space-between;
@@ -201,11 +200,11 @@
 	transition: background 120ms ease;
 }
 
-.post-body .link-card:hover {
+.markdown-body .link-card:hover {
 	background: var(--color-surface-sunken);
 }
 
-.post-body .link-card__text {
+.markdown-body .link-card__text {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
@@ -218,7 +217,7 @@
  * line-clamp は「2 行で切る」だけで高さは確保しないため、flex の既定の縮みに任せると
  * 2 行ぶんの場所を貰えず 2 行目が途中で欠ける。縮まないようにして高さを守る。
  */
-.post-body .link-card__title {
+.markdown-body .link-card__title {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
@@ -230,7 +229,7 @@
 }
 
 /* 高さが決まっているぶん、説明は 1 行に抑えないとホスト名を押し出す */
-.post-body .link-card__description {
+.markdown-body .link-card__description {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 1;
@@ -243,9 +242,9 @@
 
 /*
  * ホスト名はカードの下端に置く。margin-top: auto が縦の余りを吸う。
- * 段落の余白は .post-body > * + * が直接の子だけに当たるものなので、ここには届かない。
+ * 段落の余白は .markdown-body > * + * が直接の子だけに当たるものなので、ここには届かない。
  */
-.post-body .link-card__host {
+.markdown-body .link-card__host {
 	display: flex;
 	align-items: center;
 	gap: 0.4rem;
@@ -255,7 +254,7 @@
 	font-size: 0.75rem;
 }
 
-.post-body .link-card__host img {
+.markdown-body .link-card__host img {
 	width: 0.875rem;
 	height: 0.875rem;
 	border-radius: 0.125rem;
@@ -266,7 +265,7 @@
  * 幅はカード高さ（7.5rem）に OG 画像の比率 1200:630 を掛けた値。枠を画像と同じ比にすると
  * cover でも contain でも端が切れない。
  */
-.post-body .link-card__image {
+.markdown-body .link-card__image {
 	flex-shrink: 0;
 	width: 14.29rem;
 	background: var(--color-surface-sunken);
@@ -276,7 +275,7 @@
  * contain にするのは、OG が 1.91:1 でないサイト（正方形やロゴだけの画像）を切らないため。
  * 比が違うぶんは上下左右に余白が出るが、枠の背景で受ける。
  */
-.post-body .link-card__image img {
+.markdown-body .link-card__image img {
 	width: 100%;
 	height: 100%;
 	border-radius: 0;
@@ -285,19 +284,19 @@
 
 /* 横幅が足りない画面では、サムネイルを落として文字だけにする */
 @media (max-width: 30rem) {
-	.post-body .link-card__image {
+	.markdown-body .link-card__image {
 		display: none;
 	}
 }
 
 /* スマホでは本文の基本サイズを少し落とす */
 @media (max-width: 30rem) {
-	.post-body {
+	.markdown-body {
 		font-size: 0.875rem;
 	}
 }
 
-.post-body blockquote {
+.markdown-body blockquote {
 	border-left: 3px solid var(--color-border);
 	padding-left: 1em;
 	color: var(--color-fg-muted);
@@ -307,14 +306,14 @@
  * X の投稿。差し替わったあとの見た目は向こうの iframe が持つので、こちらは場所だけ決める。
  * 器は本文の幅いっぱいに取り、中の iframe を中央に置く（幅は data-width で決まる）。
  */
-.post-body .tweet-embed {
+.markdown-body .tweet-embed {
 	/* 差し替わるまでは中身が 1 行のリンクなので、その分だけ本文が下にずれる。
      いちばん小さい投稿くらいの高さを先に確保して、ずれ幅を減らす。 */
 	min-height: 12rem;
 }
 
 /* 引用の見た目は本文の blockquote 用のもの。埋め込み待ちのリンクには要らない */
-.post-body .tweet-embed blockquote {
+.markdown-body .tweet-embed blockquote {
 	border-left: 0;
 	padding-left: 0;
 	margin: 0;
@@ -325,11 +324,11 @@
  * 幅を持っているのはこの div なので、中央寄せはここに効かせる（iframe 側に書いても届かない）。
  * 向こうの margin: 10px 0 を上書きするため !important が要る。
  */
-.post-body .tweet-embed .twitter-tweet-rendered {
+.markdown-body .tweet-embed .twitter-tweet-rendered {
 	margin-inline: auto !important;
 }
 
-.post-body .tweet-embed iframe {
+.markdown-body .tweet-embed iframe {
 	/*
    * 角を丸めているのは iframe の中の投稿カードで、iframe 自身の下地は白のまま。
    * 暗いテーマだと丸めた外側の四隅にその白が覗くので、iframe 自体を同じ丸みで切り抜く。
@@ -340,12 +339,12 @@
 	border-radius: 12px;
 }
 
-.post-body :is(img, video) {
+.markdown-body :is(img, video) {
 	max-width: 100%;
 	border-radius: 0.5rem;
 }
 
-.post-body figure {
+.markdown-body figure {
 	margin: 1.5rem 0;
 }
 
@@ -353,7 +352,7 @@
  * 写真は幅いっぱいに広げると、縦長のものは画面を何枚分も占めてしまう。
  * 高さで頭を押さえて、幅は比率なりに縮める。横長もこれで本文より一回り小さくなる。
  */
-.post-body figure img {
+.markdown-body figure img {
 	display: block;
 	width: auto;
 	height: auto;
@@ -361,7 +360,7 @@
 	margin-inline: auto;
 }
 
-.post-body figcaption {
+.markdown-body figcaption {
 	margin-top: 0.5rem;
 	font-size: 0.875rem;
 	text-align: center;
@@ -372,7 +371,7 @@
  * 列が多いとカードからはみ出すので、テーブル自体を横スクロールさせる。
  * ラッパー要素は MDX が吐かないため、table に直接持たせる。
  */
-.post-body table {
+.markdown-body table {
 	display: block;
 	overflow-x: auto;
 	border-collapse: collapse;
@@ -380,35 +379,35 @@
 	line-height: 1.7;
 }
 
-.post-body :is(th, td) {
+.markdown-body :is(th, td) {
 	border: 1px solid var(--color-border);
 	padding: 0.5em 0.75em;
 	text-align: left;
 	vertical-align: top;
 }
 
-.post-body th {
+.markdown-body th {
 	background: var(--color-surface-sunken);
 	font-weight: 600;
 	white-space: nowrap;
 }
 
-.post-body hr {
+.markdown-body hr {
 	border: 0;
 	border-top: 1px solid var(--color-border);
 	margin-top: 3rem;
 }
 
-.post-body hr + * {
+.markdown-body hr + * {
 	margin-top: 3rem;
 }
 
 /* コピーボタン。pre 自身ではなくラッパーを基準にしないと、横スクロールで一緒に流れる */
-.post-body .code-block {
+.markdown-body .code-block {
 	position: relative;
 }
 
-.post-body .code-block > button {
+.markdown-body .code-block > button {
 	position: absolute;
 	top: 0.5rem;
 	right: 0.5rem;
@@ -426,23 +425,23 @@
 		background 120ms ease;
 }
 
-.post-body .code-block:hover > button,
-.post-body .code-block > button:focus-visible {
+.markdown-body .code-block:hover > button,
+.markdown-body .code-block > button:focus-visible {
 	opacity: 1;
 }
 
-.post-body .code-block > button:hover {
+.markdown-body .code-block > button:hover {
 	background: rgb(255 255 255 / 0.16);
 }
 
 /* ホバーできない端末では出しっぱなしにする */
 @media (hover: none) {
-	.post-body .code-block > button {
+	.markdown-body .code-block > button {
 		opacity: 1;
 	}
 }
 
 /* 目次から飛んだ見出しが、画面の上端に貼りつかないように */
-.post-body :is(h2, h3) {
+.markdown-body :is(h2, h3) {
 	scroll-margin-top: 6rem;
 }

@@ -1,5 +1,6 @@
 import { raw } from "hono/html";
-import { Icon } from "@/components/shared/icon";
+import { BackLink } from "@/components/shared/back-link";
+import { MarkdownBody } from "@/components/shared/markdown-body";
 import { Card } from "@/components/ui/card/card";
 import type { Post, PostBody } from "@/features/posts/type";
 import { PostHeader } from "./post-header";
@@ -22,17 +23,7 @@ const contentGrid = "lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10";
 export function PostDetail({ post, body, relatedPosts }: Props) {
 	return (
 		<>
-			{/* 検索や SNS から直接来る人もいるので、履歴を戻るのではなく一覧へのリンクにする */}
-			<a
-				href="/posts"
-				class="group/back mb-4 inline-flex items-center gap-1.5 text-sm text-fg-muted transition-colors hover:text-fg"
-			>
-				<Icon
-					name="lucide:arrow-left"
-					class="size-4 transition-transform group-hover/back:-translate-x-0.5"
-				/>
-				Posts
-			</a>
+			<BackLink href="/posts" label="Posts" />
 
 			<article>
 				<div class={contentGrid}>
@@ -43,7 +34,7 @@ export function PostDetail({ post, body, relatedPosts }: Props) {
 				<div class={`mt-8 ${contentGrid}`}>
 					{/* 狭い画面では画面幅まで広げ、上下の線と背景だけで区切る。本文の左端はヘッダーと揃う */}
 					<Card.Root class="max-w-3xl p-6 sm:p-8 max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0">
-						<div class="post-body">{raw(body.html)}</div>
+						<MarkdownBody html={body.html} />
 					</Card.Root>
 
 					{/* sticky はこの箱が持つ。目次だけに付けると、下の共有が流れていく */}

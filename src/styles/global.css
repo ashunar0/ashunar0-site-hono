@@ -11,7 +11,7 @@
 @import "../components/ui/card/card.css" layer(components);
 @import "./hisui/tailwind.css";
 
-@import "./post-body.css";
+@import "../components/shared/markdown-body/markdown-body.css";
 @import "../components/screens/post-list/post-year-group.css";
 
 /*
