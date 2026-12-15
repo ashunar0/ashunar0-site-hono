@@ -52,7 +52,7 @@ export function SearchDialog() {
 				<a
 					role="option"
 					aria-selected="false"
-					class="block scroll-my-2 rounded-lg px-3 py-2.5 aria-selected:bg-surface-sunken"
+					class="block scroll-my-2 rounded-lg px-3 py-2.5 aria-selected:bg-surface-sunken [&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-brand"
 				>
 					<span class="flex items-center gap-2">
 						<span data-title class="truncate text-sm font-semibold" />
@@ -60,7 +60,7 @@ export function SearchDialog() {
 							登壇
 						</Badge>
 					</span>
-					<span data-description class="mt-0.5 block truncate text-xs text-fg-muted" />
+					<span data-summary class="mt-0.5 block truncate text-xs text-fg-muted" />
 				</a>
 			</template>
 		</dialog>

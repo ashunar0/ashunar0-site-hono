@@ -1,5 +1,5 @@
 import type { SearchEntry } from "./entry";
-import { filterEntries } from "./filter";
+import { createSearch, type SearchResult, type Segment } from "./search";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
@@ -7,6 +7,15 @@ async function fetchEntries(): Promise<SearchEntry[]> {
 	const response = await fetch("/search.json");
 	if (!response.ok) throw new Error(String(response.status));
 	return response.json();
+}
+
+function toNodes(segments: Segment[]): (string | HTMLElement)[] {
+	return segments.map(({ text, hit }) => {
+		if (!hit) return text;
+		const mark = document.createElement("mark");
+		mark.textContent = text;
+		return mark;
+	});
 }
 
 export function mountSearch(): void {
@@ -19,7 +28,7 @@ export function mountSearch(): void {
 	const message = dialog.querySelector<HTMLElement>("[data-search-message]")!;
 	const template = dialog.querySelector<HTMLTemplateElement>("[data-search-item]")!;
 
-	let entries: SearchEntry[] | undefined;
+	let search: ReturnType<typeof createSearch> | undefined;
 	let selected = 0;
 
 	const select = (index: number) => {
@@ -33,19 +42,19 @@ export function mountSearch(): void {
 		else input.removeAttribute("aria-activedescendant");
 	};
 
-	const createItem = (entry: SearchEntry, index: number) => {
+	const createItem = ({ entry, title, summary }: SearchResult, index: number) => {
 		const item = (template.content.cloneNode(true) as DocumentFragment).querySelector("a")!;
 		item.id = `search-result-${index}`;
 		item.href = entry.url;
-		item.querySelector("[data-title]")!.textContent = entry.title;
-		item.querySelector("[data-description]")!.textContent = entry.description;
+		item.querySelector("[data-title]")!.append(...toNodes(title));
+		item.querySelector("[data-summary]")!.append(...toNodes(summary));
 		if (entry.kind !== "talk") item.querySelector("[data-talk]")!.remove();
 		return item;
 	};
 
 	const render = () => {
-		if (!entries) return;
-		const found = filterEntries(entries, input.value);
+		if (!search) return;
+		const found = search(input.value);
 		list.replaceChildren(...found.map(createItem));
 		list.scrollTop = 0;
 		message.textContent = found.length > 0 ? "" : "該当する記事はありません";
@@ -55,9 +64,9 @@ export function mountSearch(): void {
 	const open = async () => {
 		dialog.showModal();
 		input.select();
-		if (entries) return;
+		if (search) return;
 		try {
-			entries = await fetchEntries();
+			search = createSearch(await fetchEntries());
 			render();
 		} catch {
 			message.textContent = "検索を読み込めませんでした";
