@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Badge — <span data-scope="badge" data-part="root">
+
+   data-tone      neutral（既定） / accent（色は仮） / success / danger / warning / info
+   data-emphasis  subtle（既定） / solid / outline / surface / plain
+   data-size      md（既定） / xs / sm / lg
+
+   tone が「どの色か」を L3 の変数に入れ、emphasis が「その色をどこに塗るか」を決める。
+   tone × emphasis の組み合わせは書き並べない
+   ========================================================================== */
+
+@layer hisui {
+  [data-scope="badge"][data-part="root"] {
+    /* tone が決める色。neutral が既定 */
+    --hs-badge-solid-bg: var(--hs-color-fg);
+    --hs-badge-solid-fg: var(--hs-color-bg);
+    --hs-badge-subtle-bg: var(--hs-color-surface-sunken);
+    --hs-badge-surface-bg: var(--hs-color-surface);
+    --hs-badge-fg: var(--hs-color-fg-soft);
+    --hs-badge-border: var(--hs-color-border);
+
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 0.5);
+    padding: var(--hs-badge-padding-y, calc(var(--hs-spacing) * 0.5)) var(--hs-badge-padding-x, calc(var(--hs-spacing) * 1.5));
+    border-radius: var(--hs-badge-radius, var(--hs-radius-md));
+    font-size: var(--hs-badge-font-size, var(--hs-text-sm));
+    line-height: var(--hs-badge-leading, var(--hs-text-sm-leading));
+    font-weight: var(--hs-font-medium);
+
+    /* subtle が既定 */
+    background-color: var(--hs-badge-subtle-bg);
+    color: var(--hs-badge-fg);
+  }
+
+  /* ---- tone ------------------------------------------------------------ */
+  /* accent の色は仮・あとで決める（tokens.css 参照） */
+  [data-scope="badge"][data-part="root"][data-tone="accent"] {
+    --hs-badge-solid-bg: var(--hs-color-accent-solid);
+    --hs-badge-solid-fg: var(--hs-color-accent-solid-fg);
+    --hs-badge-subtle-bg: var(--hs-color-accent-subtle);
+    --hs-badge-surface-bg: var(--hs-color-accent-subtle);
+    --hs-badge-fg: var(--hs-color-accent-fg);
+    --hs-badge-border: var(--hs-color-accent-border);
+  }
+  [data-scope="badge"][data-part="root"][data-tone="success"] {
+    --hs-badge-solid-bg: var(--hs-color-success-solid);
+    --hs-badge-solid-fg: var(--hs-color-success-solid-fg);
+    --hs-badge-subtle-bg: var(--hs-color-success-subtle);
+    --hs-badge-surface-bg: var(--hs-color-success-subtle);
+    --hs-badge-fg: var(--hs-color-success-fg);
+    --hs-badge-border: var(--hs-color-success-border);
+  }
+  [data-scope="badge"][data-part="root"][data-tone="danger"] {
+    --hs-badge-solid-bg: var(--hs-color-danger-solid);
+    --hs-badge-solid-fg: var(--hs-color-danger-solid-fg);
+    --hs-badge-subtle-bg: var(--hs-color-danger-subtle);
+    --hs-badge-surface-bg: var(--hs-color-danger-subtle);
+    --hs-badge-fg: var(--hs-color-danger-fg);
+    --hs-badge-border: var(--hs-color-danger-border);
+  }
+  [data-scope="badge"][data-part="root"][data-tone="warning"] {
+    --hs-badge-solid-bg: var(--hs-color-warning-solid);
+    --hs-badge-solid-fg: var(--hs-color-warning-solid-fg);
+    --hs-badge-subtle-bg: var(--hs-color-warning-subtle);
+    --hs-badge-surface-bg: var(--hs-color-warning-subtle);
+    --hs-badge-fg: var(--hs-color-warning-fg);
+    --hs-badge-border: var(--hs-color-warning-border);
+  }
+  [data-scope="badge"][data-part="root"][data-tone="info"] {
+    --hs-badge-solid-bg: var(--hs-color-info-solid);
+    --hs-badge-solid-fg: var(--hs-color-info-solid-fg);
+    --hs-badge-subtle-bg: var(--hs-color-info-subtle);
+    --hs-badge-surface-bg: var(--hs-color-info-subtle);
+    --hs-badge-fg: var(--hs-color-info-fg);
+    --hs-badge-border: var(--hs-color-info-border);
+  }
+
+  /* ---- emphasis -------------------------------------------------------- */
+  [data-scope="badge"][data-part="root"][data-emphasis="solid"] {
+    background-color: var(--hs-badge-solid-bg);
+    color: var(--hs-badge-solid-fg);
+  }
+  [data-scope="badge"][data-part="root"][data-emphasis="outline"] {
+    background-color: transparent;
+    border: 1px solid var(--hs-badge-border);
+  }
+  [data-scope="badge"][data-part="root"][data-emphasis="surface"] {
+    background-color: var(--hs-badge-surface-bg);
+    border: 1px solid var(--hs-badge-border);
+  }
+  [data-scope="badge"][data-part="root"][data-emphasis="plain"] {
+    background-color: transparent;
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="badge"][data-part="root"][data-size="xs"] {
+    --hs-badge-padding-y: 0;
+    --hs-badge-padding-x: var(--hs-spacing);
+    --hs-badge-font-size: var(--hs-text-xs);
+    --hs-badge-leading: var(--hs-text-xs-leading);
+  }
+  [data-scope="badge"][data-part="root"][data-size="sm"] {
+    --hs-badge-padding-y: 0;
+    --hs-badge-font-size: var(--hs-text-xs);
+    --hs-badge-leading: var(--hs-text-xs-leading);
+  }
+  [data-scope="badge"][data-part="root"][data-size="lg"] {
+    --hs-badge-padding-y: var(--hs-spacing);
+    --hs-badge-padding-x: calc(var(--hs-spacing) * 2);
+    --hs-badge-font-size: var(--hs-text-base);
+    --hs-badge-leading: var(--hs-text-base-leading);
+  }
+}

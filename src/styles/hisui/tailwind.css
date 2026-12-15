@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Tailwind v4 への橋 — hisui のトークンを Tailwind のテーマに流す
+
+   これで bg-surface / text-fg-muted / border-border などが hisui のトークンを指す。
+   名前は init が入れる token block と同じ。
+   ========================================================================== */
+
+/* dark: も hisui のトークンと同じ data-theme="dark" を見る */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--hs-color-bg);
+  --color-canvas: var(--hs-color-canvas);
+  --color-surface: var(--hs-color-surface);
+  --color-surface-muted: var(--hs-color-surface-muted);
+  --color-surface-sunken: var(--hs-color-surface-sunken);
+  --color-surface-sunken-hover: var(--hs-color-surface-sunken-hover);
+  --color-hover: var(--hs-color-hover);
+  --color-active: var(--hs-color-active);
+
+  --color-fg: var(--hs-color-fg);
+  --color-fg-soft: var(--hs-color-fg-soft);
+  --color-fg-muted: var(--hs-color-fg-muted);
+  --color-fg-subtle: var(--hs-color-fg-subtle);
+
+  --color-border: var(--hs-color-border);
+  --color-border-muted: var(--hs-color-border-muted);
+
+  --color-success-subtle: var(--hs-color-success-subtle);
+  --color-success-border: var(--hs-color-success-border);
+  --color-success-fg: var(--hs-color-success-fg);
+  --color-success-solid: var(--hs-color-success-solid);
+  --color-success-solid-fg: var(--hs-color-success-solid-fg);
+
+  --color-danger-subtle: var(--hs-color-danger-subtle);
+  --color-danger-border: var(--hs-color-danger-border);
+  --color-danger-fg: var(--hs-color-danger-fg);
+  --color-danger-solid: var(--hs-color-danger-solid);
+  --color-danger-solid-fg: var(--hs-color-danger-solid-fg);
+
+  --color-warning-subtle: var(--hs-color-warning-subtle);
+  --color-warning-border: var(--hs-color-warning-border);
+  --color-warning-fg: var(--hs-color-warning-fg);
+  --color-warning-solid: var(--hs-color-warning-solid);
+  --color-warning-solid-fg: var(--hs-color-warning-solid-fg);
+
+  --color-info-subtle: var(--hs-color-info-subtle);
+  --color-info-border: var(--hs-color-info-border);
+  --color-info-fg: var(--hs-color-info-fg);
+  --color-info-solid: var(--hs-color-info-solid);
+  --color-info-solid-fg: var(--hs-color-info-solid-fg);
+
+  /* accent は仮・あとで決める */
+  --color-accent-subtle: var(--hs-color-accent-subtle);
+  --color-accent-border: var(--hs-color-accent-border);
+  --color-accent-fg: var(--hs-color-accent-fg);
+  --color-accent-solid: var(--hs-color-accent-solid);
+  --color-accent-solid-fg: var(--hs-color-accent-solid-fg);
+
+  --font-sans: var(--hs-font-sans);
+  --radius-md: var(--hs-radius-md);
+  --radius-lg: var(--hs-radius-lg);
+  --spacing: var(--hs-spacing);
+}

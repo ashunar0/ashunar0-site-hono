@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Card — root / header / title / description / body / footer
+
+   data-emphasis  outline（既定） / subtle
+   data-size      md（既定） / sm / lg
+   data-elevated  影を付けて地から浮かせる
+   data-divided   header と footer の境界に線を引く
+
+   余白は root が size ごとに L3 の変数を決め、子の part がそれを読む。
+   子孫セレクタを使わないので、part 単体のセレクタで当たる
+   ========================================================================== */
+
+@layer hisui {
+  [data-scope="card"][data-part="root"] {
+    /* size md。入れ子の Card に外側の size を受け継がせないよう、root ごとに宣言する */
+    --hs-card-padding-x: calc(var(--hs-spacing) * 6);
+    --hs-card-padding-bottom: calc(var(--hs-spacing) * 6);
+    --hs-card-header-padding-top: calc(var(--hs-spacing) * 6);
+    --hs-card-header-padding-bottom: calc(var(--hs-spacing) * 2);
+    --hs-card-body-padding-top: calc(var(--hs-spacing) * 4);
+    --hs-card-footer-padding-top: calc(var(--hs-spacing) * 2);
+    --hs-card-divider-width: 0px;
+
+    border-radius: var(--hs-card-radius, var(--hs-radius-lg));
+    background-color: var(--hs-color-surface);
+    border: 1px solid var(--hs-color-border);
+  }
+
+  /* ---- emphasis -------------------------------------------------------- */
+  [data-scope="card"][data-part="root"][data-emphasis="subtle"] {
+    background-color: var(--hs-color-surface-muted);
+    border-width: 0;
+  }
+
+  [data-scope="card"][data-part="root"][data-elevated] {
+    border-color: var(--hs-color-border-muted);
+    box-shadow: var(--hs-shadow-mid);
+  }
+
+  [data-scope="card"][data-part="root"][data-divided] {
+    --hs-card-divider-width: 1px;
+    /* 線の上下で余白をそろえる */
+    --hs-card-header-padding-bottom: var(--hs-card-body-padding-top);
+    --hs-card-footer-padding-top: var(--hs-card-body-padding-top);
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="card"][data-part="root"][data-size="sm"] {
+    --hs-card-padding-x: calc(var(--hs-spacing) * 4);
+    --hs-card-padding-bottom: calc(var(--hs-spacing) * 4);
+    --hs-card-header-padding-bottom: var(--hs-spacing);
+    --hs-card-body-padding-top: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="card"][data-part="root"][data-size="lg"] {
+    --hs-card-padding-x: calc(var(--hs-spacing) * 8);
+    --hs-card-padding-bottom: calc(var(--hs-spacing) * 8);
+    --hs-card-header-padding-top: calc(var(--hs-spacing) * 8);
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="card"][data-part="header"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 2);
+    padding: var(--hs-card-header-padding-top) var(--hs-card-padding-x) var(--hs-card-header-padding-bottom);
+    border-bottom: var(--hs-card-divider-width) solid var(--hs-color-border);
+  }
+  /* header だけのカードは、下の余白を上とそろえる */
+  [data-scope="card"][data-part="header"]:last-child {
+    padding-bottom: var(--hs-card-header-padding-top);
+    border-bottom-width: 0;
+  }
+
+  [data-scope="card"][data-part="title"] {
+    margin: 0;
+    font-size: var(--hs-text-lg);
+    line-height: var(--hs-text-lg-leading);
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-fg-soft);
+  }
+
+  [data-scope="card"][data-part="description"] {
+    margin: 0;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-leading-normal);
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="card"][data-part="body"] {
+    padding: var(--hs-card-body-padding-top) var(--hs-card-padding-x) var(--hs-card-padding-bottom);
+  }
+  /* header の無いカードは、body の上の余白を下とそろえる（外周の余白になるため） */
+  [data-scope="card"][data-part="body"]:first-child {
+    padding-top: var(--hs-card-padding-bottom);
+  }
+
+  [data-scope="card"][data-part="footer"] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(var(--hs-spacing) * 2);
+    padding: var(--hs-card-footer-padding-top) var(--hs-card-padding-x) var(--hs-card-padding-bottom);
+    border-top: var(--hs-card-divider-width) solid var(--hs-color-border);
+  }
+}

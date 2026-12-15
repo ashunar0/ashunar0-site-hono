@@ -4,6 +4,11 @@ import { ssgParams } from "hono/ssg";
 import { getImage, imageNames } from "./features/markdown/images";
 import { renderMarkdown } from "./features/markdown/render";
 import { getPublishedPosts } from "./features/posts/query";
+import { Badge } from "./shared/ui/badge";
+import { Card } from "./shared/ui/card";
+
+// dev では Vite が変換したものを、本番では書き出したものを読む。
+const stylesheet = import.meta.env.DEV ? "/src/styles/global.css" : "/assets/global.css";
 
 /** 全記事を描く。記事内の画像は描いたときに変換されるので、画像の一覧はこのあとで揃う。 */
 async function renderAllPosts(): Promise<void> {
@@ -26,10 +31,26 @@ const app = new Hono()
 					<html lang="ja">
 						<head>
 							<meta charset="utf-8" />
+							<meta name="viewport" content="width=device-width, initial-scale=1" />
+							<link rel="stylesheet" href={stylesheet} />
 							<title>{post.data.title}</title>
 						</head>
-						<body>
-							<article class="post-body">{raw(html)}</article>
+						<body class="bg-canvas font-sans text-fg antialiased">
+							<main class="mx-auto w-full max-w-5xl px-6 py-14">
+								<h1 class="text-2xl font-bold tracking-tight text-balance">{post.data.title}</h1>
+								<ul class="mt-5 flex flex-wrap gap-2">
+									{post.data.tags.map((tag) => (
+										<li>
+											<Badge tone="accent" size="sm">
+												#{tag}
+											</Badge>
+										</li>
+									))}
+								</ul>
+								<Card.Root class="mt-8 max-w-3xl p-6 sm:p-8 max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0">
+									<div class="post-body">{raw(html)}</div>
+								</Card.Root>
+							</main>
 						</body>
 					</html>
 				</>,

@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@fontsource-variable/wix-madefor-text";
+
+/*
+ * hisui/ は hisui リポジトリの src/styles/ の写し。ここでは直さず、hisui を直して写し直す。
+ * components 層に入れて、部品に付けた Tailwind のクラスが勝つようにする。
+ */
+@import "./hisui/index.css" layer(components);
+@import "./hisui/components/badge.css" layer(components);
+@import "./hisui/components/card.css" layer(components);
+@import "./hisui/tailwind.css";
+
+@import "./post-body.css";
+
+/*
+ * このサイト固有のトークン。ブランドカラーは semantic の 4 色（info / success / warning / danger）と
+ * 別の色相にして、「状態を表す色」と「サイトの色」が混ざらないようにする。
+ */
+@theme {
+	/* 白地で 4.55:1 なので、本文サイズの文字にも使える */
+	--color-brand: #378180;
+
+	/* 本文中のリンク。「リンクは青」という慣習を残すため brand とは別に持つ */
+	--color-link: var(--color-sky-600);
+
+	/*
+	 * タグなど、brand を淡い面として使うとき用。surface から作るので、テーマが変われば面も動く。
+	 * 文字は brand そのままだと淡い面の上で 3.9:1 しかないため、暗い側へ寄せる。
+	 */
+	--color-brand-subtle: color-mix(in oklab, var(--color-brand) 12%, var(--color-surface));
+	--color-brand-fg: color-mix(in oklab, var(--color-brand) 85%, black);
+}
+
+:root {
+	/* ページの下地。白より少しだけ沈ませて、surface（white）の Card を浮かせる */
+	--hs-color-canvas: #fafbfe;
+
+	/* hisui の accent（tone="accent"）をブランドカラーにする */
+	--hs-color-accent-subtle: var(--color-brand-subtle);
+	--hs-color-accent-fg: var(--color-brand-fg);
+}
+
+[data-theme="dark"] {
+	/* 暗い地では #378180 が沈むので明るい側へ寄せる（暫定値） */
+	--color-brand: #4fa8a6;
+
+	/* sky-600 は暗い地では本文に暗すぎるので、明るい側へ */
+	--color-link: var(--color-sky-400);
+
+	/* 暗い面では淡い面を作るのに brand を多めに混ぜないと沈む。文字は明るいままでよい */
+	--color-brand-subtle: color-mix(in oklab, var(--color-brand) 20%, var(--color-surface));
+	--color-brand-fg: var(--color-brand);
+
+	/*
+	 * 暗いテーマのグレーは neutral（無彩色）ではなく stone（わずかに暖色）にする。
+	 * 面だけ差し替えると線や文字の無彩色と混ざって濁るので、まとめて揃える。
+	 */
+	--hs-color-bg: var(--color-stone-950);
+	--hs-color-canvas: var(--color-stone-950);
+	--hs-color-surface: var(--color-stone-900);
+	--hs-color-surface-muted: var(--color-stone-900);
+	--hs-color-surface-sunken: var(--color-stone-800);
+	--hs-color-surface-sunken-hover: var(--color-stone-700);
+	--hs-color-hover: var(--color-stone-800);
+	--hs-color-active: var(--color-stone-700);
+
+	--hs-color-fg: var(--color-stone-50);
+	--hs-color-fg-soft: var(--color-stone-300);
+	--hs-color-fg-muted: var(--color-stone-400);
+	--hs-color-fg-subtle: var(--color-stone-500);
+
+	--hs-color-border: var(--color-stone-800);
+	--hs-color-border-muted: var(--color-stone-800);
+}

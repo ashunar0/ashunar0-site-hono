@@ -1,0 +1,10 @@
+/* hisui の CSS の入口。レイヤーの順番・トークン・部品の土台を読む。
+   部品の CSS（components/badge.css など）は、使う部品の分だけ別に読む。
+
+   レイヤーの外に書いた利用側の CSS は、必ず hisui に勝つ。
+   Tailwind v4 と併用するときは `layer(components)` を付けて Tailwind の components 層に入れる
+   （utilities が勝つ）。README 参照 */
+@layer hisui.reset, hisui.base, hisui;
+
+@import "./tokens.css";
+@import "./components/part.css";

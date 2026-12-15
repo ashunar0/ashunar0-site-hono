@@ -11,6 +11,7 @@
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "7.2.2",
+		"@fontsource-variable/wix-madefor-text": "^5.3.1",
 		"hono": "^5.0.2",
 		"yaml": "^2.9.1",
 		"zod": "^4.6.6"
@@ -18,9 +19,11 @@
 	"devDependencies": {
 		"@hono/vite-dev-server": "^0.26.1",
 		"@hono/vite-ssg": "^0.3.3",
+		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.12",
 		"cf": "^1.1.0",
 		"sharp": "^0.35.5",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2",
 		"vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
 		"vite-plus": "1.4.0",
