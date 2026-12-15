@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 import { CONTENT_DIR as CONTENT_PATH } from "../../content";
+import { SITE_URL } from "../../site";
 import type { LinkPreview } from "./fetch-ogp";
 
 /*
@@ -14,8 +15,7 @@ import type { LinkPreview } from "./fetch-ogp";
  * ファイルを直接読む。パスの規約は features/posts/query.ts と揃えてある。
  */
 
-// ドメインを変えたらここも変える。
-const HOST = "ashunar0.dev";
+const HOST = new URL(SITE_URL).host;
 
 const CONTENT_DIR = pathToFileURL(`${CONTENT_PATH}/`);
 

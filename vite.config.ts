@@ -10,10 +10,11 @@ export default defineConfig({
 	plugins: [tailwindcss(), devServer({ entry }), ssg({ entry })],
 	build: {
 		rollupOptions: {
-			input: ["src/styles/global.css"],
+			input: ["src/styles/global.css", "src/client.ts"],
 			output: {
-				// CSS は HTML から決まった名前で読む。Cloudflare は毎回 ETag で確かめるので、
+				// CSS と JS は HTML から決まった名前で読む。Cloudflare は毎回 ETag で確かめるので、
 				// 名前にハッシュが無くても古いものは残らない。
+				entryFileNames: "assets/[name].js",
 				assetFileNames: ({ names }) =>
 					names.includes("global.css") ? "assets/global.css" : "assets/[name]-[hash][extname]",
 			},
