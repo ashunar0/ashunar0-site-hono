@@ -10,6 +10,12 @@ export const PROFILE = {
 	x: "https://x.com/ashunar0",
 };
 
+/** ashunar0.dev のアクセス解析（Cloudflare Web Analytics）。どちらも秘密の値ではない。 */
+export const ANALYTICS_SITE = {
+	accountId: "ceafcfcc56e9b4ebdae1cca3d33e1b97",
+	siteTag: "6bcc8b085f6b4003ad92b718cd380c91",
+};
+
 /**
  * 記事と登壇の置き場所。別のリポジトリ（ashunar0-content）にあり、手元では隣に clone しておく。
  * 環境変数 CONTENT_DIR で差し替えられる。

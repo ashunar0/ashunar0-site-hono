@@ -22,7 +22,7 @@ export function PostYearGroup({ year, posts, open }: Props) {
 				<ul class="mt-4 flex flex-col gap-9">
 					{posts.map((post) => (
 						<li>
-							<PostListItem post={post} />
+							<PostListItem post={post} dateStyle="month-day" />
 						</li>
 					))}
 				</ul>

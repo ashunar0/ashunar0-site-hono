@@ -4,6 +4,7 @@ import { PostDetail } from "@/components/screens/post-detail";
 import { PostList } from "@/components/screens/post-list";
 import { renderPostBody } from "@/features/posts/body";
 import { toStandaloneMarkdown } from "@/features/posts/lib/standalone-markdown";
+import { getPopularPosts } from "@/features/posts/popular";
 import { findPublishedPost, getPublishedPosts, getRelatedPosts } from "@/features/posts/queries";
 import { previewLink } from "./link-preview";
 
@@ -21,8 +22,9 @@ export const postsRoute = new Hono()
 	// 一覧
 	.get("/", async (c) => {
 		const posts = await getPublishedPosts();
+		const popularPosts = await getPopularPosts();
 
-		return c.render(<PostList posts={posts} />, {
+		return c.render(<PostList posts={posts} popularPosts={popularPosts} />, {
 			title: "Posts | ashunar0",
 			description: "書いた記事の一覧",
 		});

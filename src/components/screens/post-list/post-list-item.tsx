@@ -1,15 +1,21 @@
+import { formatDate } from "@/components/shared/format-date";
 import { Badge } from "@/components/ui/badge/badge";
 import type { Post } from "@/features/posts/type";
 
-// 年は年ごとの見出しに出るので、月日だけでよい
 const monthDay = new Intl.DateTimeFormat("ja-JP", { month: "2-digit", day: "2-digit" });
 
+type Props = {
+	post: Post;
+	/** 年ごとの見出しの下に並べるときは month-day、年が分からない場所では full。 */
+	dateStyle: "month-day" | "full";
+};
+
 /** 祖先の details にも group があるので、名前を付けて分ける。 */
-export function PostListItem({ post }: { post: Post }) {
+export function PostListItem({ post, dateStyle }: Props) {
 	return (
 		<a href={`/posts/${post.slug}`} class="group/post block">
 			<time datetime={post.pubDate.toISOString()} class="text-sm text-fg-muted">
-				{monthDay.format(post.pubDate)}
+				{dateStyle === "full" ? formatDate(post.pubDate) : monthDay.format(post.pubDate)}
 			</time>
 
 			<h3 class="mt-1 text-lg font-semibold transition-colors group-hover/post:text-brand">

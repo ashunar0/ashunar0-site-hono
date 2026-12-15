@@ -40,3 +40,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
+        env:
+          # 人気の記事を出すために閲覧数を読む。無ければ、人気の記事を出さずにビルドする
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
