@@ -7,7 +7,6 @@ import { ThemeToggle } from "./theme-toggle";
 const navItems = [
 	{ href: "/posts", label: "Posts" },
 	{ href: "/talks", label: "Talks" },
-	{ href: "/news", label: "News" },
 ];
 
 export function Header({ path }: { path: string }) {
