@@ -5,9 +5,9 @@ export function NewsClosed() {
 	return (
 		<div class="flex flex-col items-center gap-10 py-16 text-center">
 			<div class="flex flex-col gap-4">
-				<h1 class="text-lg font-bold tracking-tight text-balance">ニュースは一旦閉鎖しました</h1>
+				<h1 class="text-lg font-bold tracking-tight text-balance">ニュースは一旦閉鎖しました！</h1>
 				<p class="text-sm text-fg-muted text-balance">
-					Grok Bot の費用に見合わなかったため、更新を終了しました。
+					Grok Bot、良かったんだけど、ちょっと費用に見合わなかったので、一時的に停止しました。
 				</p>
 			</div>
 
