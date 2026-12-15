@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+  # 待たずに確かめたいときに、Actions タブから手で動かす
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ashunar0-site-hono
+    steps:
+      # サイトは隣の ashunar0-content から記事を読むので、手元と同じように並べて置く
+      - uses: actions/checkout@v7
+        with:
+          path: ashunar0-site-hono
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ashunar0/ashunar0-content
+          path: ashunar0-content
+          persist-credentials: false
+
+      # pnpm のバージョンは package.json の packageManager に合わせる
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: ashunar0-site-hono/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: ashunar0-site-hono/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
