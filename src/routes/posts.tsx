@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { ssgParams } from "hono/ssg";
 import { PostDetail } from "@/components/screens/post-detail";
+import { PostList } from "@/components/screens/post-list";
 import { renderPostBody } from "@/features/posts/body";
 import { toStandaloneMarkdown } from "@/features/posts/lib/standalone-markdown";
 import { findPublishedPost, getPublishedPosts, getRelatedPosts } from "@/features/posts/queries";
@@ -17,6 +18,15 @@ const markdownFiles = ssgParams(async () => {
 });
 
 export const postsRoute = new Hono()
+	// 一覧
+	.get("/", async (c) => {
+		const posts = await getPublishedPosts();
+
+		return c.render(<PostList posts={posts} />, {
+			title: "Posts | ashunar0",
+			description: "書いた記事の一覧",
+		});
+	})
 	// 記事の Markdown。:file{.+\\.md} と書くと静的書き出しで黙って飛ばされるので、中で確かめる
 	.get("/:file", markdownFiles, async (c) => {
 		const [, slug] = c.req.param("file").match(/^(.+)\.md$/) ?? [];

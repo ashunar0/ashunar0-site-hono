@@ -1,0 +1,30 @@
+/* 既定の三角マーカーを消す。Safari は ::-webkit-details-marker が要る */
+.post-year-group > summary {
+	list-style: none;
+}
+
+.post-year-group > summary::-webkit-details-marker {
+	display: none;
+}
+
+/*
+ * 開閉のアニメーション。auto への補間には interpolate-size が要る。
+ * 未対応のブラウザでは動きが付かないだけで、開閉自体はできる。
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.post-year-group {
+		interpolate-size: allow-keywords;
+	}
+
+	.post-year-group::details-content {
+		block-size: 0;
+		overflow: hidden;
+		transition:
+			block-size 200ms ease,
+			content-visibility 200ms allow-discrete;
+	}
+
+	.post-year-group[open]::details-content {
+		block-size: auto;
+	}
+}

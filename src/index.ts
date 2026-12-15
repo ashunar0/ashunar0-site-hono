@@ -8,7 +8,8 @@ const app = new Hono()
 	// /posts/xxx を /posts/xxx/ に転送する。本番では Cloudflare が同じことをする
 	.use(appendTrailingSlash())
 	.use(renderer)
-	.route("/posts", postsRoute)
+	// 末尾のスラッシュまで書く。"/posts" で載せると、一覧が posts.html に書き出されて URL が変わる
+	.route("/posts/", postsRoute)
 	.route("/images", postImagesRoute);
 
 export default app;
