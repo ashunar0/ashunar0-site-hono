@@ -1,4 +1,12 @@
 // ブラウザで動くスクリプトの入口。どのページでも読み、対象の要素が無ければ何もしない。
 import { mountThemeToggle } from "@/components/screens/layout/theme-toggle.client";
+import { mountCopyCode } from "@/components/screens/post-detail/copy-code.client";
+import { mountCopyMarkdown } from "@/components/screens/post-detail/copy-markdown.client";
+import { mountTableOfContents } from "@/components/screens/post-detail/table-of-contents.client";
+import { mountTweets } from "@/components/screens/post-detail/tweets.client";
 
 mountThemeToggle();
+mountCopyMarkdown();
+mountCopyCode();
+mountTableOfContents();
+mountTweets();

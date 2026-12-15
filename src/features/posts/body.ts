@@ -3,7 +3,7 @@ import { fetchLinkPreview, type LinkPreview } from "@/infrastructure/link-previe
 import { renderMarkdown } from "@/infrastructure/markdown";
 import { getPostImage } from "./images";
 import { POSTS_DIR } from "./queries";
-import type { Post } from "./type";
+import type { Post, PostBody } from "./type";
 
 async function resolveImage(src: string) {
 	const { name, width, height } = await getPostImage(resolve(POSTS_DIR, src));
@@ -17,7 +17,7 @@ async function resolveImage(src: string) {
 export function renderPostBody(
 	post: Post,
 	previewInternal: (url: string) => Promise<LinkPreview | undefined>,
-): Promise<string> {
+): Promise<PostBody> {
 	return renderMarkdown(post.markdown, {
 		resolveImage,
 		previewLink: async (url) => (await previewInternal(url)) ?? fetchLinkPreview(url),

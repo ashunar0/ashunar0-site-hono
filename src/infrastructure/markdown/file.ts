@@ -13,5 +13,5 @@ export async function readMarkdownFile<T extends z.ZodType>(
 	const { frontmatter, content } = parseFrontmatter(await readFile(path, "utf8"));
 	const result = schema.safeParse(frontmatter);
 	if (!result.success) throw new Error(`${path} の frontmatter が不正: ${result.error.message}`);
-	return { frontmatter: result.data, body: content };
+	return { frontmatter: result.data, body: content.trim() };
 }

@@ -441,3 +441,8 @@
 		opacity: 1;
 	}
 }
+
+/* 目次から飛んだ見出しが、画面の上端に貼りつかないように */
+.post-body :is(h2, h3) {
+	scroll-margin-top: 6rem;
+}

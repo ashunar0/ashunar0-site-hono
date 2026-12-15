@@ -35,3 +35,18 @@ export async function getPublishedPosts(): Promise<Post[]> {
 		.filter((post) => post !== undefined)
 		.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 }
+
+/**
+ * 関連記事。タグの重なりが多い順、同数なら新しい順で返す。
+ * 重なる記事が足りないときは新着で埋める。0 件で枠ごと消えるより、次に読むものがある方がいい。
+ */
+export async function getRelatedPosts(current: Post, limit = 3): Promise<Post[]> {
+	const posts = await getPublishedPosts();
+	const overlapOf = (post: Post) => post.tags.filter((tag) => current.tags.includes(tag)).length;
+
+	// posts が新しい順なので、重なりの数だけで並べ替えれば同数は新しい順のまま残る
+	return posts
+		.filter((post) => post.slug !== current.slug)
+		.sort((a, b) => overlapOf(b) - overlapOf(a))
+		.slice(0, limit);
+}

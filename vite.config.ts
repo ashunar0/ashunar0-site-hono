@@ -1,6 +1,7 @@
-import devServer from "@hono/vite-dev-server";
+import devServer, { defaultOptions } from "@hono/vite-dev-server";
 import ssg from "@hono/vite-ssg";
 import tailwindcss from "@tailwindcss/vite";
+import { defaultExtensionMap } from "hono/ssg";
 import { defineConfig } from "vite-plus";
 
 // ページは dev もビルドも Node の上で描く。本番は書き出した静的なファイルだけを配信する。
@@ -12,9 +13,17 @@ function forbidImports(...patterns: { group: string[]; message: string }[]) {
 	return { "no-restricted-imports": rule };
 }
 
+// 既定では .md を Vite に任せて 404 になるので、記事の Markdown（/posts/<slug>.md）をアプリに通す。
+const exclude = defaultOptions.exclude.filter(
+	(pattern) => !(pattern instanceof RegExp && pattern.test("/posts/a.md")),
+);
+
+// 既定の対応表に無く、.html で書き出されてしまうので足す。
+const extensionMap = { ...defaultExtensionMap, "text/markdown": "md" };
+
 export default defineConfig({
 	resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },
-	plugins: [tailwindcss(), devServer({ entry }), ssg({ entry })],
+	plugins: [tailwindcss(), devServer({ entry, exclude }), ssg({ entry, extensionMap })],
 	build: {
 		rollupOptions: {
 			input: ["src/styles/global.css", "src/client.ts"],

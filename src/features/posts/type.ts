@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { RenderedMarkdown } from "@/infrastructure/markdown";
 import type { postFrontmatter } from "./schema";
 
 export type Post = z.infer<typeof postFrontmatter> & {
@@ -7,3 +8,6 @@ export type Post = z.infer<typeof postFrontmatter> & {
 	/** 本文の Markdown。 */
 	markdown: string;
 };
+
+/** 本文の HTML と、目次に使う見出し。 */
+export type PostBody = RenderedMarkdown;
