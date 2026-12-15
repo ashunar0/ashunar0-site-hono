@@ -1,0 +1,3 @@
+# 確認用の workers.dev は検索に出さない。独自ドメインで配信したときは当たらない
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
