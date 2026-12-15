@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { appendTrailingSlash } from "hono/trailing-slash";
 import { homeRoute } from "@/routes/home";
+import { renderNotFound } from "@/routes/not-found";
+import { ogRoute } from "@/routes/og";
 import { postImagesRoute } from "@/routes/post-images";
 import { postsRoute } from "@/routes/posts";
 import { renderer } from "@/routes/renderer";
@@ -14,6 +16,13 @@ const app = new Hono()
 	// 末尾のスラッシュまで書く。"/posts" で載せると、一覧が posts.html に書き出されて URL が変わる
 	.route("/posts/", postsRoute)
 	.route("/images", postImagesRoute)
-	.route("/talks/", talksRoute);
+	.route("/talks/", talksRoute)
+	.route("/og", ogRoute)
+	// 404.html に書き出すためのページ。dev で見つからなかったときは notFound が同じものを返す
+	.get("/404", renderNotFound)
+	.notFound((c) => {
+		c.status(404);
+		return renderNotFound(c);
+	});
 
 export default app;

@@ -1,0 +1,17 @@
+/*
+ * イラストをふわりと出す。動きを減らす設定の人には何も当たらず、はじめから表示される。
+ * そのため、opacity: 0 はここ以外に書かない（書くと、その人には見えないままになる）。
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.not-found-image {
+		/* 前半で動き切る曲線だと長くしてもゆっくりに見えないので、等速に近い ease-out にする */
+		animation: not-found-fade-in 2400ms ease-out both;
+	}
+}
+
+@keyframes not-found-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.98);
+	}
+}
