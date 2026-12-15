@@ -1,5 +1,5 @@
 import { raw } from "hono/html";
-import { Icon } from "../ui/icon";
+import { Icon } from "@/components/shared/icon";
 
 /*
  * body が描画される前にテーマを確定させないと、暗い設定の人に白い画面が一瞬映る。

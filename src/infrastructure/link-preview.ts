@@ -1,9 +1,7 @@
-import { internalPreview } from "./internal-preview";
-
 /*
  * リンク先の OGP を読む。ビルド時にだけ走るので、実行時のコストも CORS も関係ない。
  *
- * 取れなかったときは null を返し、呼び出し側で普通のリンクに戻す。
+ * 取れなかったときは undefined を返し、呼び出し側で普通のリンクに戻す。
  * 相手のサイトが落ちているだけでこちらのビルドまで倒れるのは割に合わない。
  */
 
@@ -16,8 +14,13 @@ export interface LinkPreview {
 	favicon: string;
 }
 
+/** 各サイトの favicon を辿るのは面倒なので、Google のサービスに任せる。 */
+export function faviconOf(host: string): string {
+	return `https://www.google.com/s2/favicons?domain=${host}&sz=64`;
+}
+
 /** 同じ URL を何度貼っても取りにいくのは 1 回だけにする。 */
-const cache = new Map<string, Promise<LinkPreview | null>>();
+const cache = new Map<string, Promise<LinkPreview | undefined>>();
 
 /**
  * meta タグを 1 つ拾う。属性の並び順は相手のサイト次第なので、
@@ -89,8 +92,7 @@ async function request(url: string): Promise<LinkPreview> {
 		description: readMeta(html, "og:description") ?? readMeta(html, "description"),
 		image: readMeta(html, "og:image"),
 		host,
-		// 各サイトの favicon を辿るのは面倒なので、Google のサービスに任せる
-		favicon: `https://www.google.com/s2/favicons?domain=${host}&sz=64`,
+		favicon: faviconOf(host),
 	};
 }
 
@@ -106,7 +108,7 @@ function describe(error: Error): string {
  * 一度だけ取り直し、それでも駄目なら理由をビルドログに残して素のリンクに戻す。
  * 黙って戻すと、公開後に本番を見るまで誰も気づけない。
  */
-async function load(url: string): Promise<LinkPreview | null> {
+async function load(url: string): Promise<LinkPreview | undefined> {
 	for (let attempt = 1; ; attempt++) {
 		try {
 			return await request(url);
@@ -115,16 +117,12 @@ async function load(url: string): Promise<LinkPreview | null> {
 			// fetch failed だけでは分からない。DNS・接続・TLS のどれで落ちたかは cause が持つ
 			const reason = error instanceof Error ? describe(error) : String(error);
 			console.warn(`[link-card] カードにできなかった: ${url} (${reason})`);
-			return null;
+			return undefined;
 		}
 	}
 }
 
-export function fetchLinkPreview(url: string): Promise<LinkPreview | null> {
-	// 自サイトの記事・登壇は手元のファイルから引く（理由は internal-preview.ts）
-	const internal = internalPreview(url);
-	if (internal) return Promise.resolve(internal);
-
+export function fetchLinkPreview(url: string): Promise<LinkPreview | undefined> {
 	const cached = cache.get(url);
 	if (cached) return cached;
 

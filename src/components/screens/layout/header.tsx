@@ -1,4 +1,4 @@
-import { Icon } from "../ui/icon";
+import { Icon } from "@/components/shared/icon";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 

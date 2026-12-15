@@ -1,0 +1,37 @@
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { CONTENT_DIR } from "@/config";
+import { readMarkdownFile } from "@/infrastructure/markdown/file";
+import { postFrontmatter } from "./schema";
+import type { Post } from "./type";
+
+export const POSTS_DIR = join(CONTENT_DIR, "posts");
+
+/**
+ * 公開済みか。draft は「まだ書き途中」、未来の pubDate は「書き終わって順番待ち」を表す。
+ * dev では、順番待ちの記事も確認できるように見せる。
+ */
+function isPublished(post: Post): boolean {
+	return !post.draft && (import.meta.env.DEV || post.pubDate <= new Date());
+}
+
+/** 公開前の記事も返す。ページを出すかどうかの判断には findPublishedPost を使う。 */
+export async function findPost(slug: string): Promise<Post | undefined> {
+	const file = await readMarkdownFile(join(POSTS_DIR, `${slug}.md`), postFrontmatter);
+	return file && { ...file.frontmatter, slug, markdown: file.body };
+}
+
+export async function findPublishedPost(slug: string): Promise<Post | undefined> {
+	const post = await findPost(slug);
+	return post && isPublished(post) ? post : undefined;
+}
+
+/** 公開済みの記事を新しい順で返す。 */
+export async function getPublishedPosts(): Promise<Post[]> {
+	const names = await readdir(POSTS_DIR);
+	const slugs = names.filter((name) => /^[^_].*\.md$/.test(name)).map((name) => name.slice(0, -3));
+	const posts = await Promise.all(slugs.map(findPublishedPost));
+	return posts
+		.filter((post) => post !== undefined)
+		.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+}

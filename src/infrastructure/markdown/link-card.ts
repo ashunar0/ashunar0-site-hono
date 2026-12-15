@@ -1,4 +1,4 @@
-import { fetchLinkPreview, type LinkPreview } from "./fetch-ogp";
+import type { LinkPreview } from "../link-preview";
 
 /*
  * 段落に URL だけが単独で置かれているとき、リンクカードに差し替える。
@@ -57,8 +57,7 @@ function tweetIdOf(url: string): string | undefined {
 
 /*
  * 投稿の中身は X が配信する iframe が持つので、こちらは URL を置くだけでよい。
- * 差し替えるのは platform.twitter.com/widgets.js で、読み込みと配色の面倒は
- * features/embeds/mount-tweets.ts が見る（テーマを切り替えたら作り直す必要があるため）。
+ * 差し替えるのはブラウザで読む platform.twitter.com/widgets.js。
  *
  * 素の blockquote のままでも普通のリンクとして読めるので、
  * スクリプトが落ちてもリンク切れにはならない。
@@ -91,7 +90,7 @@ function renderCard(preview: LinkPreview): string {
 </a>`;
 }
 
-export function remarkLinkCard() {
+export function remarkLinkCard(previewLink: (url: string) => Promise<LinkPreview | undefined>) {
 	return async (tree: Node) => {
 		const targets: { node: Node; url: string }[] = [];
 
@@ -115,7 +114,7 @@ export function remarkLinkCard() {
 		if (targets.length === 0) return;
 
 		// 記事内のリンクをまとめて取りにいく。1 本ずつ待つとビルドが伸びる
-		const previews = await Promise.all(targets.map(({ url }) => fetchLinkPreview(url)));
+		const previews = await Promise.all(targets.map(({ url }) => previewLink(url)));
 
 		targets.forEach(({ node }, i) => {
 			const preview = previews[i];

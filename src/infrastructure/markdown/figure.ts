@@ -27,7 +27,7 @@ export function remarkFigure() {
 
 			const caption = image.title;
 
-			// html ノードに差し替えると Astro の画像最適化を通らなくなる。
+			// html ノードに差し替えると、あとの画像の差し替え（local-image.ts）を通らなくなる。
 			// 画像ノードはそのまま残し、出力するタグ名だけを変える。
 			node.data = { ...node.data, hName: "figure" };
 			node.children.push({

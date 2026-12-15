@@ -4,9 +4,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite-plus";
 
 // ページは dev もビルドも Node の上で描く。本番は書き出した静的なファイルだけを配信する。
-const entry = "src/index.tsx";
+const entry = "src/index.ts";
 
 export default defineConfig({
+	resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },
 	plugins: [tailwindcss(), devServer({ entry }), ssg({ entry })],
 	build: {
 		rollupOptions: {

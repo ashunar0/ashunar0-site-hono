@@ -1,4 +1,4 @@
-import { Icon } from "../ui/icon";
+import { Icon } from "@/components/shared/icon";
 
 export function Footer() {
 	return (

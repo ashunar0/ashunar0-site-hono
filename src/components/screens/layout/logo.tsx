@@ -1,5 +1,5 @@
 import { raw } from "hono/html";
-import logo from "../../assets/logo.svg?raw";
+import logo from "@/assets/logo.svg?raw";
 
 /** 塗りは currentColor なので、テーマごとに画像を用意せず文字色を継ぐ。 */
 export function Logo({ class: className }: { class: string }) {
