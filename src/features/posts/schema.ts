@@ -1,11 +1,14 @@
-import { z } from "zod";
+import * as v from "valibot";
+
+/** YAML の日付は、クォートの有無で Date にも文字列にもなる。 */
+const date = v.pipe(v.union([v.date(), v.string()]), v.toDate());
 
 /** 記事の frontmatter。 */
-export const postFrontmatter = z.object({
-	title: z.string(),
-	description: z.string(),
-	pubDate: z.coerce.date(),
-	updatedDate: z.coerce.date().optional(),
-	tags: z.array(z.string()).default([]),
-	draft: z.boolean().default(false),
+export const postFrontmatter = v.object({
+	title: v.string(),
+	description: v.string(),
+	pubDate: date,
+	updatedDate: v.optional(date),
+	tags: v.optional(v.array(v.string()), []),
+	draft: v.optional(v.boolean(), false),
 });

@@ -1,8 +1,8 @@
-import type { z } from "zod";
+import type { InferOutput } from "valibot";
 import type { RenderedMarkdown } from "@/infrastructure/markdown";
 import type { postFrontmatter } from "./schema";
 
-export type Post = z.infer<typeof postFrontmatter> & {
+export type Post = InferOutput<typeof postFrontmatter> & {
 	/** ファイル名。そのまま URL になる。 */
 	slug: string;
 	/** 元のファイルのパス。本文の相対パス（./media/a.png）の基準になる。 */

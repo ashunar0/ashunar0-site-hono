@@ -1,7 +1,7 @@
-import type { z } from "zod";
+import type { InferOutput } from "valibot";
 import type { talkFrontmatter } from "./schema";
 
-export type Talk = z.infer<typeof talkFrontmatter> & {
+export type Talk = InferOutput<typeof talkFrontmatter> & {
 	/** ディレクトリ名（YYYY-MM-DD-<短い名前>）。そのまま URL になる。 */
 	slug: string;
 	/** 登壇日。ディレクトリ名から取る。 */
