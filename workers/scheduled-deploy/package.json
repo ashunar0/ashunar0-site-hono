@@ -1,0 +1,14 @@
+{
+	"name": "scheduled-deploy",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"deploy": "cf deploy"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "^2.0.3",
+		"cf": "^1.1.0",
+		"vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
+		"vite-plus": "1.4.0"
+	}
+}

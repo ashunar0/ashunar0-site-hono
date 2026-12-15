@@ -1,5 +1,6 @@
 packages:
   - "."
+  - "workers/*"
 
 # Share Vite+'s core and Vitest with plugins to avoid duplicate runtimes.
 overrides:

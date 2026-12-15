@@ -4,6 +4,7 @@ Hono（hono/jsx）で作った静的サイト。dev もビルドも Node の上�
 
 - `pnpm dev` / `pnpm build` / `pnpm check`（整形・lint・型）。変更したら `pnpm check` と `pnpm build` を通す
 - 記事は隣の `../ashunar0-content` から読む（環境変数 `CONTENT_DIR` で変えられる）
+- 毎朝 9:05 に `workers/scheduled-deploy/`（Cloudflare Worker）が GitHub Actions の Deploy を起動する。予約公開と人気順の更新に要る。この Worker は自動ではデプロイされないので、変えたらそのディレクトリで `pnpm run deploy` を動かす
 
 ## 構成（DAA）
 
