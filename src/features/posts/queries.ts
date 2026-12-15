@@ -1,5 +1,5 @@
-import { readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { glob } from "node:fs/promises";
+import { basename, join } from "node:path";
 import { CONTENT_DIR } from "@/config";
 import { readMarkdownFile } from "@/infrastructure/markdown/file";
 import { postFrontmatter } from "./schema";
@@ -15,10 +15,30 @@ function isPublished(post: Post): boolean {
 	return !post.draft && (import.meta.env.DEV || post.pubDate <= new Date());
 }
 
+/**
+ * 記事のファイル。posts/<YYYY-MM>/<slug>.md に置く。
+ * 月のフォルダは探しやすくするためのもので、URL には出ない。
+ */
+async function getPostPaths(): Promise<Map<string, string>> {
+	const paths = new Map<string, string>();
+	for await (const path of glob("*/*.md", { cwd: POSTS_DIR })) {
+		const slug = basename(path, ".md");
+		const existing = paths.get(slug);
+		if (existing) throw new Error(`URL がぶつかる記事がある: ${existing} と ${path}`);
+		paths.set(slug, path);
+	}
+	return paths;
+}
+
 /** 公開前の記事も返す。ページを出すかどうかの判断には findPublishedPost を使う。 */
 export async function findPost(slug: string): Promise<Post | undefined> {
-	const file = await readMarkdownFile(join(POSTS_DIR, `${slug}.md`), postFrontmatter);
-	return file && { ...file.frontmatter, slug, markdown: file.body };
+	const paths = await getPostPaths();
+	const relative = paths.get(slug);
+	if (!relative) return;
+
+	const path = join(POSTS_DIR, relative);
+	const file = await readMarkdownFile(path, postFrontmatter);
+	return file && { ...file.frontmatter, slug, path, markdown: file.body };
 }
 
 export async function findPublishedPost(slug: string): Promise<Post | undefined> {
@@ -28,9 +48,8 @@ export async function findPublishedPost(slug: string): Promise<Post | undefined>
 
 /** 公開済みの記事を新しい順で返す。 */
 export async function getPublishedPosts(): Promise<Post[]> {
-	const names = await readdir(POSTS_DIR);
-	const slugs = names.filter((name) => /^[^_].*\.md$/.test(name)).map((name) => name.slice(0, -3));
-	const posts = await Promise.all(slugs.map(findPublishedPost));
+	const paths = await getPostPaths();
+	const posts = await Promise.all([...paths.keys()].map(findPublishedPost));
 	return posts
 		.filter((post) => post !== undefined)
 		.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());

@@ -5,6 +5,8 @@ import type { postFrontmatter } from "./schema";
 export type Post = z.infer<typeof postFrontmatter> & {
 	/** ファイル名。そのまま URL になる。 */
 	slug: string;
+	/** 元のファイルのパス。本文の相対パス（./media/a.png）の基準になる。 */
+	path: string;
 	/** 本文の Markdown。 */
 	markdown: string;
 };
