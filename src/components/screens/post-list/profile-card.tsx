@@ -1,5 +1,6 @@
 import { Icon } from "@/components/shared/icon";
 import { Card } from "@/components/ui/card/card";
+import { PROFILE } from "@/config";
 
 export function ProfileCard() {
 	return (
@@ -21,14 +22,11 @@ export function ProfileCard() {
 				</div>
 			</div>
 
-			<p class="mt-4 text-sm text-fg-soft">
-				エンジニア。大学4年生。大学生になって初めてプログラミングに触れて、Unity, React,
-				Honoなどを勉強。フルスタックエンジニアになれるように修行中。ヨルシカが好き。
-			</p>
+			<p class="mt-4 text-sm text-fg-soft">{PROFILE.bio}</p>
 
 			<div class="mt-4 flex items-center gap-3">
 				<a
-					href="https://github.com/ashunar0"
+					href={PROFILE.github}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="GitHub"
@@ -37,7 +35,7 @@ export function ProfileCard() {
 					<Icon name="simple-icons:github" class="size-5" />
 				</a>
 				<a
-					href="https://x.com/ashunar0"
+					href={PROFILE.x}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="X"

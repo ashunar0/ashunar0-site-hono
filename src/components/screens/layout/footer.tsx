@@ -1,4 +1,5 @@
 import { Icon } from "@/components/shared/icon";
+import { PROFILE } from "@/config";
 
 export function Footer() {
 	return (
@@ -12,7 +13,7 @@ export function Footer() {
 						Posts
 					</a>
 					<a
-						href="https://github.com/ashunar0"
+						href={PROFILE.github}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="GitHub"
@@ -21,7 +22,7 @@ export function Footer() {
 						<Icon name="simple-icons:github" class="size-5" />
 					</a>
 					<a
-						href="https://x.com/ashunar0"
+						href={PROFILE.x}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="X"
