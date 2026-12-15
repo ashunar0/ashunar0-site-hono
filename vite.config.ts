@@ -6,6 +6,12 @@ import { defineConfig } from "vite-plus";
 // ページは dev もビルドも Node の上で描く。本番は書き出した静的なファイルだけを配信する。
 const entry = "src/index.ts";
 
+/** 読み込んではいけない場所と、その理由。 */
+function forbidImports(...patterns: { group: string[]; message: string }[]) {
+	const rule: ["error", { patterns: typeof patterns }] = ["error", { patterns }];
+	return { "no-restricted-imports": rule };
+}
+
 export default defineConfig({
 	resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },
 	plugins: [tailwindcss(), devServer({ entry }), ssg({ entry })],
@@ -25,5 +31,46 @@ export default defineConfig({
 	fmt: { useTabs: true, ignorePatterns: ["src/styles/hisui/**", "src/components/ui/**/*.css"] },
 	lint: {
 		options: { typeAware: true, typeCheck: true },
+		// 依存の向き（DAA）。UI はドメインを読んでよいが、逆は読まない。
+		overrides: [
+			{
+				files: ["src/features/**"],
+				rules: forbidImports(
+					{
+						group: ["**/components/**", "**/routes/**"],
+						message: "ドメイン（features）は UI とルートを読み込まない",
+					},
+					{
+						group: ["@/features/**", "../*/**"],
+						message: "ドメイン同士は読み込まない。両方が要るものは routes で組み合わせて渡す",
+					},
+				),
+			},
+			{
+				files: ["src/infrastructure/**"],
+				rules: forbidImports({
+					group: ["**/features/**", "**/components/**", "**/routes/**", "@/config"],
+					message:
+						"infrastructure は別のアプリでも使える手段だけを置く。このサイトの事情は引数で受け取る",
+				}),
+			},
+			{
+				files: ["src/components/ui/**", "src/components/shared/**"],
+				rules: forbidImports({
+					group: ["**/features/**", "**/screens/**", "**/routes/**"],
+					message: "汎用の部品はドメインと画面を知らない。必要なものは props で受け取る",
+				}),
+			},
+			{
+				files: ["src/components/screens/**"],
+				rules: forbidImports(
+					{
+						group: ["**/screens/**", "../**"],
+						message: "画面同士は読み込まない。2 つの画面で使うものは components/widgets に移す",
+					},
+					{ group: ["**/routes/**"], message: "画面はルートを読み込まない" },
+				),
+			},
+		],
 	},
 });
