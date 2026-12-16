@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vite-plus/test";
+import type { Segment } from "@/infrastructure/text-match";
 import type { SearchEntry } from "./entry";
-import { createSearch, type Segment } from "./search";
+import { createSearch } from "./search";
 
 function entry(values: Partial<SearchEntry>): SearchEntry {
 	return {

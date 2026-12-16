@@ -1,6 +1,7 @@
 import { createListbox } from "@/components/shared/listbox";
+import type { Segment } from "@/infrastructure/text-match";
 import type { SearchEntry } from "./entry";
-import { createSearch, type SearchResult, type Segment } from "./search";
+import { createSearch, type SearchResult } from "./search";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
