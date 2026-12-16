@@ -16,7 +16,7 @@ type Props = {
 export function TalkDetail({ talk, body, slides }: Props) {
 	return (
 		<>
-			<BackLink href="/talks" label="Talks" />
+			<BackLink href="/talks/" label="Talks" />
 
 			<article class="max-w-3xl">
 				<TalkHeader talk={talk} />

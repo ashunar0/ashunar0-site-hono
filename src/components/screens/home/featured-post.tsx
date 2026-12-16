@@ -1,10 +1,11 @@
 import { Badge } from "@/components/ui/badge/badge";
+import { postPath } from "@/features/posts/lib/path";
 import type { Post } from "@/features/posts/type";
 import { PostDate } from "./post-date";
 
 export function FeaturedPost({ post }: { post: Post }) {
 	return (
-		<a href={`/posts/${post.slug}`} class="group/featured block">
+		<a href={postPath(post)} class="group/featured block">
 			<PostDate date={post.pubDate} />
 
 			<h3 class="mt-1 text-xl font-bold tracking-tight transition-colors group-hover/featured:text-brand">

@@ -23,7 +23,7 @@ const contentGrid = "lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10";
 export function PostDetail({ post, body, relatedPosts }: Props) {
 	return (
 		<>
-			<BackLink href="/posts" label="Posts" />
+			<BackLink href="/posts/" label="Posts" />
 
 			<article>
 				<div class={contentGrid}>

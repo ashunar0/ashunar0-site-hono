@@ -50,7 +50,7 @@ export function Hero() {
 						<Icon name="simple-icons:x" class="size-4" />
 					</a>
 					<a
-						href="/posts"
+						href="/posts/"
 						class="group/posts inline-flex items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white"
 					>
 						Posts

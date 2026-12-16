@@ -1,13 +1,14 @@
 import { formatDate } from "@/components/shared/format-date";
 import { Badge } from "@/components/ui/badge/badge";
 import { Card } from "@/components/ui/card/card";
+import { talkPath } from "@/features/talks/lib/path";
 import type { Slide } from "@/features/talks/slides";
 import type { Talk } from "@/features/talks/type";
 
 export function TalkCard({ talk, cover }: { talk: Talk; cover: Slide | undefined }) {
 	return (
 		<Card.Root class="h-full overflow-hidden">
-			<a href={`/talks/${talk.slug}`} class="group/talk block h-full">
+			<a href={talkPath(talk)} class="group/talk block h-full">
 				{cover ? (
 					// すぐ下に題名があり、読み上げると二重になるので alt は空
 					<img

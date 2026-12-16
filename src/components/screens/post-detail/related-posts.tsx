@@ -1,4 +1,5 @@
 import { formatDate } from "@/components/shared/format-date";
+import { postPath } from "@/features/posts/lib/path";
 import type { Post } from "@/features/posts/type";
 
 /** 本文カードの下にもう一枚カードを置くと本文が主役でなくなるので、囲わず地の上に置く。 */
@@ -12,7 +13,7 @@ export function RelatedPosts({ posts }: { posts: Post[] }) {
 			<ul class="mt-5 flex flex-col gap-6">
 				{posts.map((post) => (
 					<li>
-						<a href={`/posts/${post.slug}`} class="group/related block">
+						<a href={postPath(post)} class="group/related block">
 							<time
 								datetime={post.pubDate.toISOString()}
 								class="text-sm text-fg-muted tabular-nums"

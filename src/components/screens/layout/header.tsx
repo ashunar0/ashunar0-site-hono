@@ -6,13 +6,13 @@ import { SearchButton } from "./search/search-button";
 import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
-	{ href: "/posts", label: "Posts" },
-	{ href: "/talks", label: "Talks" },
+	{ href: "/posts/", label: "Posts" },
+	{ href: "/talks/", label: "Talks" },
 ];
 
 export function Header({ path }: { path: string }) {
 	// 現在地のナビを濃く出す。/posts/xxx でも Posts を現在地として扱う。
-	const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+	const isCurrent = (href: string) => path.startsWith(href);
 
 	return (
 		<header class="border-b border-border bg-surface">

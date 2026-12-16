@@ -39,7 +39,7 @@ export function Home({ featuredPosts, olderPosts }: Props) {
 				</ul>
 
 				<a
-					href="/posts"
+					href="/posts/"
 					class="group/all mt-7 inline-flex items-center gap-1.5 text-sm text-fg-muted transition-colors hover:font-semibold hover:text-brand"
 				>
 					すべての記事

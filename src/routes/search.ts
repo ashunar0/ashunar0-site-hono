@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import type { SearchEntry } from "@/components/screens/layout/search/entry";
+import { postPath } from "@/features/posts/lib/path";
 import { getPublishedPosts } from "@/features/posts/queries";
+import { talkPath } from "@/features/talks/lib/path";
 import { getPublishedTalks } from "@/features/talks/queries";
 import { toPlainText } from "@/infrastructure/markdown/plain-text";
 
@@ -14,7 +16,7 @@ export const searchRoute = new Hono()
 				date: post.pubDate,
 				entry: {
 					kind: "post",
-					url: `/posts/${post.slug}/`,
+					url: postPath(post),
 					title: post.title,
 					description: post.description,
 					keywords: post.tags,
@@ -25,7 +27,7 @@ export const searchRoute = new Hono()
 				date: talk.date,
 				entry: {
 					kind: "talk",
-					url: `/talks/${talk.slug}/`,
+					url: talkPath(talk),
 					title: talk.title,
 					description: talk.description,
 					keywords: [talk.event],

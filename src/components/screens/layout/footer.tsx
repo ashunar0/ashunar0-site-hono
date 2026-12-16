@@ -9,7 +9,7 @@ export function Footer() {
 				<p class="text-sm text-fg-muted">© {new Date().getFullYear()} ashunar0</p>
 
 				<div class="flex items-center gap-5">
-					<a href="/posts" class="text-sm text-fg-muted transition-colors hover:text-fg">
+					<a href="/posts/" class="text-sm text-fg-muted transition-colors hover:text-fg">
 						Posts
 					</a>
 					<a
