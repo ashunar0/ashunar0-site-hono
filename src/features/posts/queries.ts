@@ -2,18 +2,11 @@ import { glob } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { CONTENT_DIR } from "@/config";
 import { readMarkdownFile } from "@/infrastructure/markdown/file";
+import { isPublished } from "./lib/is-published";
 import { postFrontmatter } from "./schema";
 import type { Post } from "./type";
 
 export const POSTS_DIR = join(CONTENT_DIR, "posts");
-
-/**
- * 公開済みか。draft は「まだ書き途中」、未来の pubDate は「書き終わって順番待ち」を表す。
- * dev では、順番待ちの記事も確認できるように見せる。
- */
-function isPublished(post: Post): boolean {
-	return !post.draft && (import.meta.env.DEV || post.pubDate <= new Date());
-}
 
 /**
  * 記事のファイル。posts/<YYYY-MM>/<slug>.md に置く。
@@ -43,7 +36,11 @@ export async function findPost(slug: string): Promise<Post | undefined> {
 
 export async function findPublishedPost(slug: string): Promise<Post | undefined> {
 	const post = await findPost(slug);
-	return post && isPublished(post) ? post : undefined;
+	if (!post) return;
+
+	// dev では、順番待ちの記事も確認できるように見せる
+	const options = { now: new Date(), includeScheduled: import.meta.env.DEV };
+	return isPublished(post, options) ? post : undefined;
 }
 
 /** 公開済みの記事を新しい順で返す。 */
