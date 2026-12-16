@@ -1,6 +1,6 @@
 import type { PostBody } from "@/features/posts/type";
 
-/** いま読んでいる見出しの強調は table-of-contents.client.ts が付ける。 */
+/** いま読んでいる見出しの項目には、table-of-contents.client.ts が aria-current を付ける。 */
 export function TableOfContents({ headings }: { headings: PostBody["headings"] }) {
 	// h4 以下は細かすぎるので拾わない
 	const items = headings.filter(({ depth }) => depth === 2 || depth === 3);
@@ -24,7 +24,7 @@ export function TableOfContents({ headings }: { headings: PostBody["headings"] }
 						<a
 							href={`#${slug}`}
 							data-toc-link={slug}
-							class={`-ml-0.5 block border-l-3 border-transparent py-1.5 text-fg-muted transition-colors hover:text-fg ${depth === 3 ? "pl-6" : "pl-3"}`}
+							class={`-ml-0.5 block border-l-3 border-transparent py-1.5 text-fg-muted transition-colors hover:text-fg aria-[current]:border-brand aria-[current]:font-bold aria-[current]:text-fg ${depth === 3 ? "pl-6" : "pl-3"}`}
 						>
 							{text}
 						</a>

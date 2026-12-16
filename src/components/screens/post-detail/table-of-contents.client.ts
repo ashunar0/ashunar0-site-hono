@@ -1,4 +1,4 @@
-/** いま読んでいる見出しを、目次の中で強調する。 */
+/** いま読んでいる見出しの項目に、aria-current を付ける。見た目は table-of-contents.tsx が決める。 */
 export function mountTableOfContents(): void {
 	const nav = document.querySelector<HTMLElement>("[data-toc]");
 	if (!nav) return;
@@ -18,10 +18,8 @@ export function mountTableOfContents(): void {
 		const next = links.get(slug);
 		if (!next || next === current) return;
 
-		current?.classList.remove("text-fg", "border-brand", "font-bold");
-		current?.classList.add("text-fg-muted", "border-transparent");
-		next.classList.remove("text-fg-muted", "border-transparent");
-		next.classList.add("text-fg", "border-brand", "font-bold");
+		current?.removeAttribute("aria-current");
+		next.setAttribute("aria-current", "location");
 		current = next;
 
 		/*
