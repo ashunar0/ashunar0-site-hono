@@ -12,7 +12,7 @@ Hono（hono/jsx）で作った静的サイト。dev もビルドも Node の上�
 | ------------------------- | -------------------------------------------------------------------------------- |
 | `src/routes/`             | 機能ごとの Hono のサブアプリ。URL と画面を結ぶ。ドメインをまたぐ組み合わせもここ |
 | `src/components/screens/` | 画面。1 画面 = 1 ディレクトリ                                                    |
-| `src/components/shared/`  | 自分で書いた汎用の部品                                                           |
+| `src/components/shared/`  | 自分で書いた汎用の部品と、画面の操作（候補の選択、現在地の追跡など）             |
 | `src/components/ui/`      | hisui 由来の部品。CSS は hisui の写しなので直さない                              |
 | `src/features/`           | ドメイン（posts、talks）                                                         |
 | `src/infrastructure/`     | 別のアプリでも使える手段（Markdown の変換、OGP の取得、画像の変換）              |
