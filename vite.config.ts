@@ -1,7 +1,7 @@
 import devServer, { defaultOptions } from "@hono/vite-dev-server";
 import ssg from "@hono/vite-ssg";
 import tailwindcss from "@tailwindcss/vite";
-import { defaultExtensionMap } from "hono/ssg";
+import { defaultExtensionMap, defaultPlugin, type SSGPlugin } from "hono/ssg";
 import { defineConfig } from "vite-plus";
 
 // ページは dev もビルドも Node の上で描く。本番は書き出した静的なファイルだけを配信する。
@@ -21,9 +21,24 @@ const exclude = defaultOptions.exclude.filter(
 // 既定の対応表に無く、.html で書き出されてしまうので足す。
 const extensionMap = { ...defaultExtensionMap, "text/markdown": "md" };
 
+/**
+ * 描画に失敗したページがあれば、ビルドを止める。
+ * 既定では 200 以外のページが書き出されないだけで、ビルドは成功し、ページが欠けたまま公開される。
+ */
+const failOnError: SSGPlugin = {
+	afterResponseHook: (res) => {
+		if (res.status >= 500) throw new Error("描画に失敗したページがある（原因は上のエラー）");
+		return res;
+	},
+};
+
 export default defineConfig({
 	resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },
-	plugins: [tailwindcss(), devServer({ entry, exclude }), ssg({ entry, extensionMap })],
+	plugins: [
+		tailwindcss(),
+		devServer({ entry, exclude }),
+		ssg({ entry, extensionMap, plugins: [failOnError, defaultPlugin()] }),
+	],
 	build: {
 		rollupOptions: {
 			input: ["src/styles/global.css", "src/client.ts"],
