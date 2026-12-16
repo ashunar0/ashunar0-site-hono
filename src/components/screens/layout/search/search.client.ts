@@ -1,3 +1,4 @@
+import { createListbox } from "@/components/shared/listbox";
 import type { SearchEntry } from "./entry";
 import { createSearch, type SearchResult, type Segment } from "./search";
 
@@ -28,23 +29,11 @@ export function mountSearch(): void {
 	const message = dialog.querySelector<HTMLElement>("[data-search-message]")!;
 	const template = dialog.querySelector<HTMLTemplateElement>("[data-search-item]")!;
 
+	const listbox = createListbox(input, list);
 	let search: ReturnType<typeof createSearch> | undefined;
-	let selected = 0;
 
-	const select = (index: number) => {
-		const items = list.querySelectorAll<HTMLElement>("[role=option]");
-		items[selected]?.setAttribute("aria-selected", "false");
-		selected = index;
-		const item = items[selected];
-		item?.setAttribute("aria-selected", "true");
-		item?.scrollIntoView({ block: "nearest" });
-		if (item) input.setAttribute("aria-activedescendant", item.id);
-		else input.removeAttribute("aria-activedescendant");
-	};
-
-	const createItem = ({ entry, title, summary }: SearchResult, index: number) => {
+	const createItem = ({ entry, title, summary }: SearchResult) => {
 		const item = (template.content.cloneNode(true) as DocumentFragment).querySelector("a")!;
-		item.id = `search-result-${index}`;
 		item.href = entry.url;
 		item.querySelector("[data-title]")!.append(...toNodes(title));
 		item.querySelector("[data-summary]")!.append(...toNodes(summary));
@@ -55,10 +44,8 @@ export function mountSearch(): void {
 	const render = () => {
 		if (!search) return;
 		const found = search(input.value);
-		list.replaceChildren(...found.map(createItem));
-		list.scrollTop = 0;
+		listbox.replace(found.map(createItem));
 		message.textContent = found.length > 0 ? "" : "該当する記事はありません";
-		select(0);
 	};
 
 	const open = async () => {
@@ -97,23 +84,4 @@ export function mountSearch(): void {
 		if (!(event as InputEvent).isComposing) render();
 	});
 	input.addEventListener("compositionend", render);
-
-	input.addEventListener("keydown", (event) => {
-		// 変換を確定する Enter や、候補を選ぶ矢印を横取りしない
-		if (event.isComposing || event.keyCode === 229) return;
-		const items = list.querySelectorAll<HTMLAnchorElement>("[role=option]");
-		if (items.length === 0) return;
-
-		if (event.key === "ArrowDown") select((selected + 1) % items.length);
-		else if (event.key === "ArrowUp") select((selected - 1 + items.length) % items.length);
-		else if (event.key === "Enter") items[selected]?.click();
-		else return;
-		event.preventDefault();
-	});
-	// マウスを重ねたものも選ばれた状態にして、選択中が 2 つに見えないようにする
-	list.addEventListener("pointermove", (event) => {
-		const item = (event.target as Element).closest("[role=option]");
-		const index = [...list.children].indexOf(item!);
-		if (index >= 0 && index !== selected) select(index);
-	});
 }
