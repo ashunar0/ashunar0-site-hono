@@ -1,11 +1,8 @@
-import devServer, { defaultOptions } from "@hono/vite-dev-server";
-import ssg from "@hono/vite-ssg";
+import { honoPage } from "@ashunar0/hono-stack-page/vite";
+import { type DevServerOptions, defaultOptions } from "@hono/vite-dev-server";
 import tailwindcss from "@tailwindcss/vite";
-import { defaultExtensionMap, defaultPlugin, type SSGPlugin } from "hono/ssg";
+import { defaultExtensionMap } from "hono/ssg";
 import { defineConfig } from "vite-plus";
-
-// ページは dev もビルドも Node の上で描く。本番は書き出した静的なファイルだけを配信する。
-const entry = "src/index.ts";
 
 /** 読み込んではいけない場所と、その理由。 */
 function forbidImports(...patterns: { group: string[]; message: string }[]) {
@@ -18,39 +15,47 @@ const exclude = defaultOptions.exclude.filter(
 	(pattern) => !(pattern instanceof RegExp && pattern.test("/posts/a.md")),
 );
 
+/**
+ * サーバーだけで使うファイル（画面など）が変わったら、ページを再読み込みする。
+ * honoPage の既定（reloadOnServerChange）は、ブラウザのモジュールグラフにそのファイルがあれば Vite の HMR に任せる。
+ * ところが Tailwind が監視のために、本文のクラスを拾う tsx を global.css の依存（id の無い項目）として
+ * ブラウザのグラフに入れるので、CSS だけが差し替わってページが再読み込みされない。
+ * id のある項目（ブラウザが実際に読み込んだもの）だけを数える。hono-stack 側が直ったら消す。
+ */
+const reloadOnServerChange: NonNullable<DevServerOptions["handleHotUpdate"]> = ({
+	server,
+	file,
+	modules,
+}) => {
+	const inBrowser = [...(server.environments.client.moduleGraph.getModulesByFile(file) ?? [])].some(
+		(mod) => mod.id,
+	);
+	if (modules.length === 0 || inBrowser) return;
+	server.hot.send({ type: "full-reload" });
+	return [];
+};
+
 // 既定の対応表に無く、.html で書き出されてしまうので足す。
 const extensionMap = { ...defaultExtensionMap, "text/markdown": "md" };
 
-/**
- * 描画に失敗したページがあれば、ビルドを止める。
- * 既定では 200 以外のページが書き出されないだけで、ビルドは成功し、ページが欠けたまま公開される。
- */
-const failOnError: SSGPlugin = {
-	afterResponseHook: (res) => {
-		if (res.status >= 500) throw new Error("描画に失敗したページがある（原因は上のエラー）");
-		return res;
-	},
-};
-
 export default defineConfig({
+	// root のこのサイトを dev とビルドの対象にする。workers/ もワークスペースに入っていて、
+	// 指定が無いと vp が対象を選ばせて止まる（build の設定を honoPage に移したため、root がアプリに見えなくなった）。
+	defaultPackage: ".",
 	resolve: { alias: { "@": new URL("./src", import.meta.url).pathname } },
 	plugins: [
 		tailwindcss(),
-		devServer({ entry, exclude }),
-		ssg({ entry, extensionMap, plugins: [failOnError, defaultPlugin()] }),
+		// ページは dev もビルドも Node の上で描く。本番は書き出した静的なファイルだけを配信する。
+		// 描画に失敗した（500 の）ページがあれば、ビルドを止める。
+		honoPage({
+			entry: "src/index.ts",
+			// CSS と JS は HTML から決まった名前（assetUrl）で読む。Cloudflare は毎回 ETag で確かめるので、
+			// 名前にハッシュが無くても古いものは残らない。
+			assets: ["src/styles/global.css", "src/client.ts"],
+			devServer: { exclude, handleHotUpdate: reloadOnServerChange },
+			ssg: { extensionMap },
+		}),
 	],
-	build: {
-		rollupOptions: {
-			input: ["src/styles/global.css", "src/client.ts"],
-			output: {
-				// CSS と JS は HTML から決まった名前で読む。Cloudflare は毎回 ETag で確かめるので、
-				// 名前にハッシュが無くても古いものは残らない。
-				entryFileNames: "assets/[name].js",
-				assetFileNames: ({ names }) =>
-					names.includes("global.css") ? "assets/global.css" : "assets/[name]-[hash][extname]",
-			},
-		},
-	},
 	// hisui の写しは整形しない。元のファイルと差分が取れなくなるため。
 	fmt: { useTabs: true, ignorePatterns: ["src/styles/hisui/**", "src/components/ui/**/*.css"] },
 	lint: {

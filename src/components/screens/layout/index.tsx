@@ -1,3 +1,4 @@
+import { assetUrl } from "@ashunar0/hono-stack-page";
 import type { Child } from "hono/jsx";
 import { SITE_URL } from "@/config";
 import { Footer } from "./footer";
@@ -5,10 +6,8 @@ import { Header } from "./header";
 import { SearchDialog } from "./search/search-dialog";
 import { ThemeInitScript } from "./theme-toggle";
 
-// dev では Vite が変換したものを、本番では書き出したものを読む。
-const assets = import.meta.env.DEV
-	? { css: "/src/styles/global.css", js: "/src/client.ts" }
-	: { css: "/assets/global.css", js: "/assets/client.js" };
+// dev では Vite が変換したものを、本番では書き出したものを読む。vite.config.ts の assets と同じパスを渡す。
+const assets = { css: assetUrl("src/styles/global.css"), js: assetUrl("src/client.ts") };
 
 /** 画面ごとに変わる head の中身。 */
 export type PageMeta = {

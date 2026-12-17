@@ -7,7 +7,7 @@ declare global {
 
 /**
  * X の投稿を埋め込む。`data-tweet-url` を持つ器を widgets.js が iframe に差し替える。
- * 器は infrastructure/markdown/link-card.ts が置く。
+ * 器は hono-stack-content の remarkLinkCard が置く。
  * 投稿があるページでだけスクリプトを足したいので、読み込みはここで行う。
  */
 export function mountTweets(): void {

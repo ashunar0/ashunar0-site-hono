@@ -189,9 +189,12 @@ importers:
 
   .:
     dependencies:
-      '@astrojs/markdown-remark':
-        specifier: 7.2.2
-        version: 7.2.2(supports-color@10.2.2)
+      '@ashunar0/hono-stack-content':
+        specifier: github:ashunar0/hono-stack#327cb41&path:/packages/content
+        version: https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd#path:/packages/content(hono@5.0.2)(supports-color@10.2.2)(valibot@1.6.0(typescript@7.0.2))
+      '@ashunar0/hono-stack-page':
+        specifier: github:ashunar0/hono-stack#327cb41&path:/packages/page
+        version: https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd#path:/packages/page(@voidzero-dev/vite-plus-core@1.4.0(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.0.2))(hono@5.0.2)(miniflare@5.20261208.1(@types/node@26.6.12))
       '@fontsource-variable/wix-madefor-text':
         specifier: ^5.3.1
         version: 5.3.1
@@ -208,9 +211,6 @@ importers:
       '@hono/vite-dev-server':
         specifier: ^0.26.1
         version: 0.26.1(hono@5.0.2)(miniflare@5.20261208.1(@types/node@26.6.12))
-      '@hono/vite-ssg':
-        specifier: ^0.3.3
-        version: 0.3.3(hono@5.0.2)
       '@iconify-json/logos':
         specifier: ^1.2.21
         version: 1.2.21
@@ -271,15 +271,29 @@ importers:
 
 packages:
 
-  '@astrojs/internal-helpers@0.10.2':
-    resolution: {integrity: sha512-yt7fMgPYqSM4Tmr+taTW6Per+hjJ8Pk6lA1PAcDyqzOt8HzJ6Kje5WzCxA2Sd+9wsUW7uhkLeoTMK0cXPwH9rQ==}
+  '@ashunar0/hono-stack-content@https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd#path:/packages/content':
+    resolution: {gitHosted: true, integrity: sha512-wkdKkd5NPmZnjdH2oEh8hGPaw2fOCctu2u9W/S9nAZI4yyckAiO7yo13PrrGVxTcbDbELzd9og2iP8wXUWPLnA==, path: /packages/content, tarball: https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd}
+    version: 0.0.1
+    peerDependencies:
+      hono: ^5.0.0
+      valibot: ^1.0.0
+    peerDependenciesMeta:
+      hono:
+        optional: true
 
-  '@astrojs/markdown-remark@7.2.2':
-    resolution: {integrity: sha512-FGfmK84zSNcrsBd0dl1gXE9JvZYElp8EXQa2jpHVAxG4deGKAp43wspxFupjADJX7MSsMRHwYCnfT6EyVmgeFQ==}
-
-  '@astrojs/prism@4.0.2':
-    resolution: {integrity: sha512-KTivpmnz6lDsC6o9H4+DNm2SrE/GHzw8cNAvEJwAvUT+eoaEnn/4NtbDNfRRaxaJHdp15gf+tfHAWiXR4wB3BA==}
-    engines: {node: '>=22.12.0'}
+  '@ashunar0/hono-stack-page@https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd#path:/packages/page':
+    resolution: {gitHosted: true, integrity: sha512-wkdKkd5NPmZnjdH2oEh8hGPaw2fOCctu2u9W/S9nAZI4yyckAiO7yo13PrrGVxTcbDbELzd9og2iP8wXUWPLnA==, path: /packages/page, tarball: https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd}
+    version: 0.0.0
+    peerDependencies:
+      hono: ^5.0.2
+      react: ^19.0.0
+      react-dom: ^19.0.0
+      vite: '*'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@babel/code-frame@7.29.17':
     resolution: {integrity: sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==}
@@ -1124,6 +1138,9 @@ packages:
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
+  '@types/js-yaml@4.0.9':
+    resolution: {integrity: sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg==}
+
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
 
@@ -1632,6 +1649,9 @@ packages:
     resolution: {integrity: sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==}
     engines: {node: '>=12'}
 
+  estree-util-value-to-estree@3.5.0:
+    resolution: {integrity: sha512-aMV56R27Gv3QmfmF1MY12GWkGzzeAezAX+UplqHVASfjc9wNzI/X6hC0S9oxq61WT4aQesLGslWP9tKk6ghRZQ==}
+
   estree-walker@3.0.3:
     resolution: {integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==}
 
@@ -1670,9 +1690,6 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
-
-  hast-util-from-html@2.1.0:
-    resolution: {integrity: sha512-873p9AuH93gBnATbH8rU3YvjTKxyrIeWd/M9tiLMzn3G82Os0xhQurctfnbYUSrDXoyjbJGpJ2qmTpefMw7ZaQ==}
 
   hast-util-from-parse5@8.0.4:
     resolution: {integrity: sha512-Yq7XlXor0Cpb71sI2E0zpv8QxQ5a6rfhDEETk4bcgrFX2SvJAY2PHocWwFtL6U9qyfiyByW3wZ6sZEfP2kW81g==}
@@ -1817,9 +1834,6 @@ packages:
 
   markdown-table@3.1.0:
     resolution: {integrity: sha512-xpeSCdM+B+6P3ncfgaB7FoDbtJ30xAe6Z18TGT7AgXJsHqCElCICZovQqdRMm7kHgpTyYv36EupqewoFFSB8vw==}
-
-  mdast-util-definitions@6.0.0:
-    resolution: {integrity: sha512-scTllyX6pnYNZH/AIp/0ePz6s4cZtARxImwoPJ7kS42n+MnVsI4XbnG6d4ibehRIldYMWM2LD7ImQblVhUejVQ==}
 
   mdast-util-find-and-replace@3.0.5:
     resolution: {integrity: sha512-of3wZLEBWpK8mSYy8wmKnwyxfUKjhCkXxGLz45DVBqfcahTP37LscCK+0oAZh+ReZ5OunPDkB2zdGMIxrojLhw==}
@@ -2052,10 +2066,6 @@ packages:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
 
-  prismjs@1.30.0:
-    resolution: {integrity: sha512-DEvV2ZF2r2/63V+tK8hQvrR2ZGn10srHbXviTlcv7Kpzw8jWiNTqbVgjO3IY8RxrrOUF8VPMQQFysYYYv0YZxw==}
-    engines: {node: '>=6'}
-
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
 
@@ -2228,9 +2238,6 @@ packages:
   unist-util-position@5.0.0:
     resolution: {integrity: sha512-fucsC7HjXvkB5R3kTCO7kUjRdrS0BJt3M/FPxmHMBOm8JQi2BsHAHFsy27E0EolP8rp0NzXsJ+jNPyDWvOJZPA==}
 
-  unist-util-remove-position@5.0.0:
-    resolution: {integrity: sha512-Hp5Kh3wLxv0PHj9m2yZhhLt58KzPtEYKQQ4yxfYFEO7EvHwzyDYnduhHnY1mDxoqr7VUwVuHXk9RXKIiYS1N8Q==}
-
   unist-util-stringify-position@4.0.0:
     resolution: {integrity: sha512-0ASV06AAoKCDkS2+xw5RXJywruurpbC4JZSm7nr7MOt1ojAzvyyaO+UxZf18j8FCF6kmzCZKcAgN/yu2gm2XgQ==}
 
@@ -2381,42 +2388,42 @@ packages:
 
 snapshots:
 
-  '@astrojs/internal-helpers@0.10.2':
+  '@ashunar0/hono-stack-content@https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd#path:/packages/content(hono@5.0.2)(supports-color@10.2.2)(valibot@1.6.0(typescript@7.0.2))':
     dependencies:
       '@types/hast': 3.0.5
+      '@types/js-yaml': 4.0.9
       '@types/mdast': 4.0.4
-      js-yaml: 4.3.3
-      picomatch: 4.0.7
-      retext-smartypants: 6.2.0
-      shiki: 4.6.1
-      smol-toml: 1.9.1
-      unified: 11.0.5
-
-  '@astrojs/markdown-remark@7.2.2(supports-color@10.2.2)':
-    dependencies:
-      '@astrojs/internal-helpers': 0.10.2
-      '@astrojs/prism': 4.0.2
+      estree-util-value-to-estree: 3.5.0
       github-slugger: 2.0.0
-      hast-util-from-html: 2.1.0
       hast-util-to-text: 4.0.5
-      mdast-util-definitions: 6.0.0
+      js-yaml: 4.3.3
       rehype-raw: 7.0.0
       rehype-stringify: 10.0.1
       remark-gfm: 4.0.1(supports-color@10.2.2)
       remark-parse: 11.0.0(supports-color@10.2.2)
       remark-rehype: 11.1.2
       remark-smartypants: 3.1.0
+      shiki: 4.6.1
+      smol-toml: 1.9.1
       unified: 11.0.5
-      unist-util-remove-position: 5.0.0
       unist-util-visit: 5.2.0
       unist-util-visit-parents: 6.1.0
+      valibot: 1.6.0(typescript@7.0.2)
       vfile: 6.0.3
+    optionalDependencies:
+      hono: 5.0.2
     transitivePeerDependencies:
       - supports-color
 
-  '@astrojs/prism@4.0.2':
+  '@ashunar0/hono-stack-page@https://codeload.github.com/ashunar0/hono-stack/tar.gz/327cb41107b06ce4fe5b514bba7df53b64be91dd#path:/packages/page(@voidzero-dev/vite-plus-core@1.4.0(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.0.2))(hono@5.0.2)(miniflare@5.20261208.1(@types/node@26.6.12))':
     dependencies:
-      prismjs: 1.30.0
+      '@hono/vite-dev-server': 0.26.1(hono@5.0.2)(miniflare@5.20261208.1(@types/node@26.6.12))
+      '@hono/vite-ssg': 0.3.3(hono@5.0.2)
+      hono: 5.0.2
+      vite: '@voidzero-dev/vite-plus-core@1.4.0(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.0.2)'
+    transitivePeerDependencies:
+      - miniflare
+      - wrangler
 
   '@babel/code-frame@7.29.17':
     dependencies:
@@ -3015,6 +3022,8 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
+  '@types/js-yaml@4.0.9': {}
+
   '@types/mdast@4.0.4':
     dependencies:
       '@types/unist': 3.0.3
@@ -3355,6 +3364,10 @@ snapshots:
 
   escape-string-regexp@5.0.0: {}
 
+  estree-util-value-to-estree@3.5.0:
+    dependencies:
+      '@types/estree': 1.0.11
+
   estree-walker@3.0.3:
     dependencies:
       '@types/estree': 1.0.11
@@ -3379,15 +3392,6 @@ snapshots:
   github-slugger@2.0.0: {}
 
   graceful-fs@4.2.12: {}
-
-  hast-util-from-html@2.1.0:
-    dependencies:
-      '@types/hast': 3.0.5
-      devlop: 1.1.0
-      hast-util-from-parse5: 8.0.4
-      parse5: 8.1.1
-      vfile: 6.0.3
-      vfile-message: 4.0.4
 
   hast-util-from-parse5@8.0.4:
     dependencies:
@@ -3541,12 +3545,6 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.6.0
 
   markdown-table@3.1.0: {}
-
-  mdast-util-definitions@6.0.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      unist-util-visit: 5.2.0
 
   mdast-util-find-and-replace@3.0.5:
     dependencies:
@@ -4003,8 +4001,6 @@ snapshots:
       ansi-styles: 5.2.0
       react-is: 17.0.2
 
-  prismjs@1.30.0: {}
-
   property-information@7.2.0: {}
 
   react-is@17.0.2: {}
@@ -4266,11 +4262,6 @@ snapshots:
   unist-util-position@5.0.0:
     dependencies:
       '@types/unist': 3.0.3
-
-  unist-util-remove-position@5.0.0:
-    dependencies:
-      '@types/unist': 3.0.3
-      unist-util-visit: 5.2.0
 
   unist-util-stringify-position@4.0.0:
     dependencies:

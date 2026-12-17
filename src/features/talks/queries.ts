@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { CONTENT_DIR } from "@/config";
-import { readMarkdownFile } from "@/infrastructure/markdown/file";
+import { readMarkdownFile } from "@/infrastructure/markdown";
 import { talkFrontmatter } from "./schema";
 import type { Talk } from "./type";
 
