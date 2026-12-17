@@ -1,5 +1,5 @@
 import { honoPage } from "@ashunar0/hono-stack-page/vite";
-import { type DevServerOptions, defaultOptions } from "@hono/vite-dev-server";
+import { defaultOptions } from "@hono/vite-dev-server";
 import tailwindcss from "@tailwindcss/vite";
 import { defaultExtensionMap } from "hono/ssg";
 import { defineConfig } from "vite-plus";
@@ -14,26 +14,6 @@ function forbidImports(...patterns: { group: string[]; message: string }[]) {
 const exclude = defaultOptions.exclude.filter(
 	(pattern) => !(pattern instanceof RegExp && pattern.test("/posts/a.md")),
 );
-
-/**
- * サーバーだけで使うファイル（画面など）が変わったら、ページを再読み込みする。
- * honoPage の既定（reloadOnServerChange）は、ブラウザのモジュールグラフにそのファイルがあれば Vite の HMR に任せる。
- * ところが Tailwind が監視のために、本文のクラスを拾う tsx を global.css の依存（id の無い項目）として
- * ブラウザのグラフに入れるので、CSS だけが差し替わってページが再読み込みされない。
- * id のある項目（ブラウザが実際に読み込んだもの）だけを数える。hono-stack 側が直ったら消す。
- */
-const reloadOnServerChange: NonNullable<DevServerOptions["handleHotUpdate"]> = ({
-	server,
-	file,
-	modules,
-}) => {
-	const inBrowser = [...(server.environments.client.moduleGraph.getModulesByFile(file) ?? [])].some(
-		(mod) => mod.id,
-	);
-	if (modules.length === 0 || inBrowser) return;
-	server.hot.send({ type: "full-reload" });
-	return [];
-};
 
 // 既定の対応表に無く、.html で書き出されてしまうので足す。
 const extensionMap = { ...defaultExtensionMap, "text/markdown": "md" };
@@ -52,7 +32,7 @@ export default defineConfig({
 			// CSS と JS は HTML から決まった名前（assetUrl）で読む。Cloudflare は毎回 ETag で確かめるので、
 			// 名前にハッシュが無くても古いものは残らない。
 			assets: ["src/styles/global.css", "src/client.ts"],
-			devServer: { exclude, handleHotUpdate: reloadOnServerChange },
+			devServer: { exclude },
 			ssg: { extensionMap },
 		}),
 	],
