@@ -11,8 +11,8 @@
 		"format": "vp fmt"
 	},
 	"dependencies": {
-		"@ashunar0/hono-stack-content": "github:ashunar0/hono-stack#327cb41&path:/packages/content",
-		"@ashunar0/hono-stack-page": "github:ashunar0/hono-stack#327cb41&path:/packages/page",
+		"@ashunar0/hono-stack-content": "github:ashunar0/hono-stack#v0.1.0&path:/packages/content",
+		"@ashunar0/hono-stack-page": "github:ashunar0/hono-stack#v0.1.0&path:/packages/page",
 		"@fontsource-variable/wix-madefor-text": "^5.3.1",
 		"hono": "^5.0.2",
 		"valibot": "^1.6.0"
