@@ -1,5 +1,5 @@
 import type { InferOutput } from "valibot";
-import type { RenderedMarkdown } from "@/infrastructure/markdown";
+import type { MarkdownRenderResult } from "@ashunar0/hono-stack-content";
 import type { postFrontmatter } from "./schema";
 
 export type Post = InferOutput<typeof postFrontmatter> & {
@@ -12,4 +12,4 @@ export type Post = InferOutput<typeof postFrontmatter> & {
 };
 
 /** 本文の HTML と、目次に使う見出し。 */
-export type PostBody = RenderedMarkdown;
+export type PostBody = MarkdownRenderResult;

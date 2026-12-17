@@ -1,7 +1,7 @@
 import { glob } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { CONTENT_DIR } from "@/config";
-import { readMarkdownFile } from "@/infrastructure/markdown/file";
+import { readMarkdownFile } from "@/infrastructure/markdown";
 import { isPublished } from "./lib/is-published";
 import { postFrontmatter } from "./schema";
 import type { Post } from "./type";

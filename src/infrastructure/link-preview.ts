@@ -5,14 +5,10 @@
  * 相手のサイトが落ちているだけでこちらのビルドまで倒れるのは割に合わない。
  */
 
-export interface LinkPreview {
-	url: string;
-	title: string;
-	description?: string;
-	image?: string;
-	host: string;
-	favicon: string;
-}
+import type { LinkPreview } from "@ashunar0/hono-stack-content/config";
+
+// カードの中身の型は、カードを描くプラグイン（remarkLinkCard）と同じものを使う。
+export type { LinkPreview };
 
 /** 各サイトの favicon を辿るのは面倒なので、Google のサービスに任せる。 */
 export function faviconOf(host: string): string {
