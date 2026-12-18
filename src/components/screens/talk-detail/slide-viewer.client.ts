@@ -37,20 +37,58 @@ export function mountSlideViewer(): void {
 	mountFullscreen(viewer);
 }
 
+/**
+ * 全画面にする。iPhone のブラウザのように要素の全画面表示に対応していないときは、
+ * ビューアをページの上に重ねて、画面いっぱいに広げる。見た目はどちらも data-expanded で決まる。
+ */
 function mountFullscreen(viewer: HTMLElement): void {
 	const button = viewer.querySelector<HTMLButtonElement>("[data-slide-fullscreen]")!;
-	// 要素の全画面表示に対応していないブラウザでは、ボタンを出さない
-	if (!document.fullscreenEnabled) return;
-	button.hidden = false;
+	let scrollY = 0;
+
+	const setExpanded = (expanded: boolean) => {
+		viewer.toggleAttribute("data-expanded", expanded);
+		button.setAttribute("aria-label", expanded ? "全画面表示を終了" : "全画面表示");
+		if (!expanded) window.scrollTo({ top: scrollY, behavior: "instant" });
+	};
+
+	const open = async () => {
+		// 広げている間はページの高さが縮み、位置がずれる。閉じたときに戻せるよう、広げる前に覚えておく
+		scrollY = window.scrollY;
+		if (!document.fullscreenEnabled) return setExpanded(true);
+		try {
+			await viewer.requestFullscreen();
+		} catch {
+			return setExpanded(true);
+		}
+		await lockLandscape();
+	};
 
 	button.addEventListener("click", () => {
 		if (document.fullscreenElement) void document.exitFullscreen();
-		else void viewer.requestFullscreen();
+		else if (viewer.hasAttribute("data-expanded")) setExpanded(false);
+		else void open();
 	});
 
-	// Esc でも終わるので、押したときではなく切り替わったときに直す
+	// Esc や OS の操作でも終わるので、押したときではなく切り替わったときに直す
 	viewer.addEventListener("fullscreenchange", () => {
-		const label = document.fullscreenElement ? "全画面表示を終了" : "全画面表示";
-		button.setAttribute("aria-label", label);
+		setExpanded(document.fullscreenElement === viewer);
 	});
+
+	// 重ねて広げているときは、ブラウザが Esc で閉じてくれない
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape" || document.fullscreenElement) return;
+		if (viewer.hasAttribute("data-expanded")) setExpanded(false);
+	});
+}
+
+/** スマホを横向きにする。PC など、向きを固定できない環境では何もしない。 */
+async function lockLandscape(): Promise<void> {
+	const orientation = screen.orientation as ScreenOrientation & {
+		lock?: (orientation: "landscape") => Promise<void>;
+	};
+	try {
+		await orientation.lock?.("landscape");
+	} catch {
+		// 対応していないだけなので、向きはそのままにする
+	}
 }

@@ -34,8 +34,8 @@ export function SlideViewer({ slides }: { slides: Slide[] }) {
 				))}
 			</ol>
 
-			<div class="grid grid-cols-[1fr_auto_1fr] items-center border-t border-border p-1">
-				<div class="col-start-2 flex items-center gap-2">
+			<div class="slide-controls grid grid-cols-[1fr_auto_1fr] items-center border-t border-border p-1">
+				<div class="slide-pager col-start-2 flex items-center gap-2">
 					<button type="button" data-slide-prev aria-label="前のスライド" class={buttonClass}>
 						<Icon name="lucide:chevron-left" class="size-5" />
 					</button>
@@ -50,7 +50,6 @@ export function SlideViewer({ slides }: { slides: Slide[] }) {
 				<button
 					type="button"
 					data-slide-fullscreen
-					hidden
 					aria-label="全画面表示"
 					class={`${buttonClass} justify-self-end`}
 				>

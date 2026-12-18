@@ -7,21 +7,28 @@
 	}
 }
 
-.slide-viewer [hidden],
-.slide-viewer:not(:fullscreen) .slide-exit-fullscreen,
-.slide-viewer:fullscreen .slide-enter-fullscreen {
+.slide-viewer:not([data-expanded]) .slide-exit-fullscreen,
+.slide-viewer[data-expanded] .slide-enter-fullscreen {
 	display: none;
 }
 
 /* 全画面。操作の帯を下に残し、残りの高さいっぱいにスライドを収める */
-.slide-viewer:fullscreen {
+.slide-viewer[data-expanded] {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
 	display: flex;
 	flex-direction: column;
+	width: 100%;
+	/* iPhone のアドレスバーが出ていても、操作の帯が隠れない高さ */
+	height: 100dvh;
 	border: 0;
 	border-radius: 0;
+	background: black;
 
 	.slide-track {
 		flex: 1;
+		min-width: 0;
 		min-height: 0;
 		background: black;
 	}
@@ -29,5 +36,53 @@
 	img {
 		height: 100%;
 		object-fit: contain;
+	}
+
+	.slide-controls {
+		border: 0;
+	}
+
+	button,
+	p {
+		color: white;
+	}
+
+	button:hover {
+		background: rgb(255 255 255 / 0.15);
+	}
+}
+
+/* 横向きのスマホは高さが足りないので、操作の帯をスライドの右に移し、高さをすべてスライドに使う */
+@media (orientation: landscape) and (max-height: 500px) {
+	.slide-viewer[data-expanded] {
+		flex-direction: row;
+
+		.slide-controls {
+			grid-template-rows: 1fr auto 1fr;
+			grid-template-columns: auto;
+			justify-items: center;
+		}
+
+		.slide-pager {
+			grid-row: 2;
+			grid-column: 1;
+			flex-direction: column;
+		}
+
+		[data-slide-fullscreen] {
+			grid-row: 3;
+			align-self: end;
+			justify-self: center;
+		}
+	}
+}
+
+/* 重ねて広げている間は、後ろのページを動かさない。画面の端に残る余白も黒にする */
+html:has(.slide-viewer[data-expanded]) {
+	overflow: hidden;
+	background: black;
+
+	body {
+		background: black;
 	}
 }
