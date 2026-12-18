@@ -3,7 +3,7 @@ import { MarkdownBody } from "@/components/shared/markdown-body";
 import { Card } from "@/components/ui/card/card";
 import type { Slide } from "@/features/talks/slides";
 import type { Talk } from "@/features/talks/type";
-import { SlideList } from "./slide-list";
+import { SlideViewer } from "./slide-viewer";
 import { TalkHeader } from "./talk-header";
 
 type Props = {
@@ -15,21 +15,24 @@ type Props = {
 
 export function TalkDetail({ talk, body, slides }: Props) {
 	return (
-		<>
-			<BackLink href="/talks/" label="Talks" />
+		<article>
+			{slides.length > 0 && (
+				<div class="-mt-8 mb-8">
+					<SlideViewer slides={slides} />
+				</div>
+			)}
 
-			<article class="max-w-3xl">
-				<TalkHeader talk={talk} />
+			<TalkHeader talk={talk} />
 
-				{/* 先に画像が並ぶと何の話か分からないので、本文をスライドの前に置く */}
-				{body && (
-					<Card.Root class="mt-6 p-6 sm:p-8">
-						<MarkdownBody html={body} />
-					</Card.Root>
-				)}
+			{body && (
+				<Card.Root class="mt-6 p-6 sm:p-8">
+					<MarkdownBody html={body} />
+				</Card.Root>
+			)}
 
-				{slides.length > 0 && <SlideList slides={slides} />}
-			</article>
-		</>
+			<div class="mt-10">
+				<BackLink href="/talks/" label="Talks" />
+			</div>
+		</article>
 	);
 }

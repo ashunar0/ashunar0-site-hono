@@ -1,0 +1,33 @@
+/* ページ番号とボタンがあるので、スクロールバーは出さない */
+.slide-track {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.slide-viewer [hidden],
+.slide-viewer:not(:fullscreen) .slide-exit-fullscreen,
+.slide-viewer:fullscreen .slide-enter-fullscreen {
+	display: none;
+}
+
+/* 全画面。操作の帯を下に残し、残りの高さいっぱいにスライドを収める */
+.slide-viewer:fullscreen {
+	display: flex;
+	flex-direction: column;
+	border: 0;
+	border-radius: 0;
+
+	.slide-track {
+		flex: 1;
+		min-height: 0;
+		background: black;
+	}
+
+	img {
+		height: 100%;
+		object-fit: contain;
+	}
+}

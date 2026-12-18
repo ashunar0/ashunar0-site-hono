@@ -14,6 +14,7 @@
 @import "../components/shared/markdown-body/markdown-body.css";
 @import "../components/screens/post-list/post-year-group.css";
 @import "../components/screens/not-found/not-found.css";
+@import "../components/screens/talk-detail/slide-viewer.css";
 
 /*
  * このサイト固有のトークン。ブランドカラーは semantic の 4 色（info / success / warning / danger）と
