@@ -30,6 +30,8 @@ jobs:
         with:
           repository: ashunar0/ashunar0-content
           path: ashunar0-content
+          # 非公開のリポジトリなので、読み取り専用のデプロイキーで取ってくる
+          ssh-key: ${{ secrets.CONTENT_DEPLOY_KEY }}
           persist-credentials: false
 
       # pnpm のバージョンは package.json の packageManager に合わせる
