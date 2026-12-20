@@ -8,5 +8,7 @@ export default defineConfig({
 		assets: {
 			notFoundHandling: "404-page",
 		},
+		// DNS レコードは Cloudflare が作る。www が無いと、www 付きで来た人がエラーになる
+		domains: ["ashunar0.dev", "www.ashunar0.dev"],
 	},
 });
