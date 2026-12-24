@@ -5,7 +5,14 @@ import { talkPath } from "@/features/talks/lib/path";
 import type { Slide } from "@/features/talks/slides";
 import type { Talk } from "@/features/talks/type";
 
-export function TalkCard({ talk, cover }: { talk: Talk; cover: Slide | undefined }) {
+type Props = {
+	talk: Talk;
+	cover: Slide | undefined;
+	/** 開いてすぐ見える位置にあるか。画像の読み込みを遅らせない。 */
+	eager: boolean;
+};
+
+export function TalkCard({ talk, cover, eager }: Props) {
 	return (
 		<Card.Root class="h-full overflow-hidden">
 			<a href={talkPath(talk)} class="group/talk block h-full">
@@ -16,7 +23,7 @@ export function TalkCard({ talk, cover }: { talk: Talk; cover: Slide | undefined
 						alt=""
 						width={cover.width}
 						height={cover.height}
-						loading="lazy"
+						loading={eager ? "eager" : "lazy"}
 						decoding="async"
 						class="aspect-video w-full border-b border-border bg-surface-sunken object-cover"
 					/>
@@ -35,9 +42,9 @@ export function TalkCard({ talk, cover }: { talk: Talk; cover: Slide | undefined
 						</time>
 					</div>
 
-					<h3 class="mt-1 font-semibold transition-colors group-hover/talk:text-brand">
+					<h2 class="mt-1 font-semibold transition-colors group-hover/talk:text-brand">
 						{talk.title}
-					</h3>
+					</h2>
 					<p class="mt-1.5 line-clamp-2 text-sm text-fg-muted">{talk.description}</p>
 				</div>
 			</a>

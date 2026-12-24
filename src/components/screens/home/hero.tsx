@@ -8,12 +8,12 @@ import { PROFILE } from "@/config";
 export function Hero() {
 	return (
 		<section class="relative overflow-hidden rounded-xl border border-border max-sm:-mx-6 max-sm:-mt-14 max-sm:rounded-none max-sm:border-0">
+			{/* 開いてすぐ見える、いちばん大きな画像。lazy にすると配置が決まるまで読み込みが始まらない */}
 			<img
 				src="/hero.webp"
 				alt=""
 				width="1600"
 				height="900"
-				loading="lazy"
 				decoding="async"
 				class="h-80 w-full object-cover sm:h-96"
 			/>
