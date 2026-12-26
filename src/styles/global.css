@@ -24,8 +24,11 @@
 	/* 白地で 4.55:1 なので、本文サイズの文字にも使える */
 	--color-brand: #378180;
 
-	/* 本文中のリンク。「リンクは青」という慣習を残すため brand とは別に持つ */
-	--color-link: var(--color-sky-600);
+	/*
+	 * 本文中のリンク。「リンクは青」という慣習を残すため brand とは別に持つ。
+	 * sky-600 は白地で 4.02:1 しかないため、1 段濃くする。
+	 */
+	--color-link: var(--color-sky-700);
 
 	/*
 	 * タグなど、brand を淡い面として使うとき用。surface から作るので、テーマが変われば面も動く。
@@ -38,6 +41,9 @@
 :root {
 	/* ページの下地。白より少しだけ沈ませて、surface（white）の Card を浮かせる */
 	--hs-color-canvas: #fafbfe;
+
+	/* 補足の文字。hisui の neutral-500 は、沈んだ面（surface-sunken）の上で 3.97:1 しかないため、少し濃くする */
+	--hs-color-fg-muted: oklch(51.5% 0 0);
 
 	/* hisui の accent（tone="accent"）をブランドカラーにする */
 	--hs-color-accent-subtle: var(--color-brand-subtle);

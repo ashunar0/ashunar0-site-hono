@@ -15,7 +15,7 @@ export function SearchButton() {
 			{/* Mac 以外では search.client.ts が Ctrl K に書き換える */}
 			<kbd
 				data-search-shortcut
-				class="ml-auto font-sans text-[0.6875rem] text-fg-subtle max-sm:hidden"
+				class="ml-auto font-sans text-[0.6875rem] text-fg-muted max-sm:hidden"
 			>
 				⌘K
 			</kbd>

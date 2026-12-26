@@ -22,7 +22,7 @@ export function SearchDialog() {
 					placeholder="記事と登壇を検索"
 					autocomplete="off"
 					enterkeyhint="go"
-					class="h-13 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-fg-subtle"
+					class="h-13 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-fg-muted"
 				/>
 				<button
 					type="button"
@@ -52,7 +52,7 @@ export function SearchDialog() {
 				<a
 					role="option"
 					aria-selected="false"
-					class="block scroll-my-2 rounded-lg px-3 py-2.5 aria-selected:bg-surface-sunken [&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-brand"
+					class="block scroll-my-2 rounded-lg px-3 py-2.5 aria-selected:bg-surface-sunken [&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-brand-fg"
 				>
 					<span class="flex items-center gap-2">
 						<span data-title class="truncate text-sm font-semibold" />
