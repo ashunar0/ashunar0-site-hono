@@ -1,5 +1,6 @@
 import { Icon } from "@/components/shared/icon";
 import { SITE_URL } from "@/config";
+import { postPath } from "@/features/posts/lib/path";
 import type { Post } from "@/features/posts/type";
 
 type Props = {
@@ -16,7 +17,7 @@ type Props = {
  * 投稿画面と解釈されず内蔵ブラウザに落ちることがある。
  */
 function shareUrlsOf(post: Post) {
-	const url = new URL(`/posts/${post.slug}`, SITE_URL);
+	const url = new URL(postPath(post), SITE_URL);
 	return {
 		x: `https://x.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(url.href)}`,
 		// はてブは https のとき /entry/s/<host><path> がブックマーク追加のページになる
