@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { appendTrailingSlash } from "hono/trailing-slash";
+import { feedsRoute } from "@/routes/feeds";
 import { homeRoute } from "@/routes/home";
 import { newsRoute } from "@/routes/news";
 import { renderNotFound } from "@/routes/not-found";
@@ -22,6 +23,7 @@ const app = new Hono()
 	.route("/news/", newsRoute)
 	.route("/og", ogRoute)
 	.route("/", searchRoute)
+	.route("/", feedsRoute)
 	// 404.html に書き出すためのページ。dev で見つからなかったときは notFound が同じものを返す
 	.get("/404", renderNotFound)
 	.notFound((c) => {

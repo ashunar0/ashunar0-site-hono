@@ -38,6 +38,7 @@ export function Layout({ title, description, image, path, children }: Props) {
 				<title>{title}</title>
 				{description && <meta name="description" content={description} />}
 				<link rel="canonical" href={canonical} />
+				<link rel="alternate" type="application/rss+xml" title="ashunar0" href="/rss.xml" />
 
 				{/* X は画像があっても twitter:card が無いと小さなサムネイルにするので、必ず組で置く */}
 				<meta property="og:site_name" content="ashunar0" />
